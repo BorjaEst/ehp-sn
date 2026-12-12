@@ -1,0 +1,15 @@
+name = "baseline"
+
+[topology]
+artifact = "artifact:<topology-artifact-id>"
+record   = "<topology-record-id>"
+
+[observation_field]
+artifact = "artifact:<field-artifact-id>"
+record   = "<field-record-id>"
+
+[arena]
+episode_count  = 100
+episode_length = 256
+walk_protocol  = "uniform-valid-action/v1"
+seed           = 2026

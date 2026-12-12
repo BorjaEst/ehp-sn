@@ -9,53 +9,63 @@ from ehp_sn import (
     RasterTopology,
 )
 
-from .settings import ArenaSettings
+from .settings import WALK_PROTOCOLS, ArenaSettings
 
 ARENA_V1 = ContractRef(name="arena", version=1)
 
 
 class ArenaSettingsValidator:
-    def validate(self, value: ArenaSettings) -> None:
-        if value.horizon < 1:
+    def validate(self, settings: ArenaSettings) -> None:
+        if settings.episode_count < 1:
             raise ContractViolation(
-                "horizon must be at least 1",
+                "an arena corpus must request at least one episode",
                 contract=ARENA_V1,
-                rule="arena.parameter.horizon",
-                subject="horizon",
+                rule="arena.parameter.episode_count",
+                subject="episode_count",
             )
-        if not value.observation_mode:
+        if settings.episode_length < 1:
             raise ContractViolation(
-                "arena must declare an observation mode",
+                "an arena episode must contain at least one observation",
                 contract=ARENA_V1,
-                rule="arena.parameter.observation_mode",
-                subject="observation_mode",
+                rule="arena.parameter.episode_length",
+                subject="episode_length",
             )
-        if not value.action_mode:
+        if settings.walk_protocol not in WALK_PROTOCOLS:
             raise ContractViolation(
-                "arena must declare an action mode",
+                "the walk protocol is not registered for arena generation",
                 contract=ARENA_V1,
-                rule="arena.parameter.action_mode",
-                subject="action_mode",
+                rule="arena.parameter.walk_protocol",
+                subject=settings.walk_protocol,
+            )
+
+
+class ArenaInputCompatibilityValidator:
+    def validate(
+        self,
+        *,
+        topology: RasterTopology,
+        observation_field: ObservationField,
+    ) -> None:
+        if topology.domain.shape != observation_field.domain.shape:
+            raise ContractViolation(
+                "the observation field must share the topology shape",
+                contract=ARENA_V1,
+                rule="arena.compatibility.shape",
+            )
+        if topology.domain.coordinates != observation_field.domain.coordinates:
+            raise ContractViolation(
+                "the observation field must share the topology coordinate system",
+                contract=ARENA_V1,
+                rule="arena.compatibility.coordinates",
             )
 
 
 class ArenaEpisodeValidator:
-    def validate(self, value: EpisodeRecord) -> None:
-        EpisodeValidator().validate(value)
-
-
-class ArenaInputCompatibilityValidator:
-    def validate(self, value: tuple[RasterTopology, ObservationField]) -> None:
-        topology, observations = value
-        if topology.domain.shape != observations.domain.shape:
-            raise ContractViolation(
-                "observation field must share the topology shape",
-                contract=ARENA_V1,
-                rule="arena.compatibility.shape",
-            )
-        if topology.domain.coordinates != observations.domain.coordinates:
-            raise ContractViolation(
-                "observation field must share the topology coordinate system",
-                contract=ARENA_V1,
-                rule="arena.compatibility.coordinates",
-            )
+    def validate(
+        self,
+        *,
+        episode: EpisodeRecord,
+        topology: RasterTopology,
+        observation_field: ObservationField,
+    ) -> None:
+        EpisodeValidator().validate(episode)
