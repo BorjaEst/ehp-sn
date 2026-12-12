@@ -1,0 +1,3988 @@
+{
+  "version": 1,
+  "project": {
+    "name": "EHP specification graph",
+    "summary": "EHP investigates how acquired knowledge supports prediction and reasoning, with a focus on relational memory, cognitive maps, spatial navigation, and prospective reasoning. It brings together reusable computational mechanisms, scientific models, tasks, and reproducible experiments. This graph maps the distributed D2 specification under specs/, which is the authoritative source; the v2.1 draft is retained only as migration provenance. Selected directions, proposals and historical comparisons retain their source scope."
+  },
+  "nodes": [
+    {
+      "id": "foundations",
+      "kind": "class",
+      "label": "Project and architecture"
+    },
+    {
+      "id": "foundations.ehp",
+      "kind": "entity",
+      "label": "EHP",
+      "parent": "foundations",
+      "summary": "Research framework for acquiring and reusing scientific information to study relational memory, spatial navigation and reasoning."
+    },
+    {
+      "id": "foundations.science-arch",
+      "kind": "entity",
+      "label": "Scientific architecture",
+      "parent": "foundations"
+    },
+    {
+      "id": "foundations.software-arch",
+      "kind": "entity",
+      "label": "Software architecture",
+      "parent": "foundations"
+    },
+    {
+      "id": "foundations.config",
+      "kind": "entity",
+      "label": "Configuration architecture",
+      "parent": "foundations"
+    },
+    {
+      "id": "foundations.tech",
+      "kind": "function",
+      "label": "Technology adoption",
+      "parent": "foundations"
+    },
+    {
+      "id": "foundations.governance",
+      "kind": "function",
+      "label": "Specification governance",
+      "parent": "foundations"
+    },
+    {
+      "id": "foundations.verification",
+      "kind": "function",
+      "label": "Engineering verification",
+      "parent": "foundations"
+    },
+    {
+      "id": "contracts",
+      "kind": "class",
+      "label": "Scientific information contracts"
+    },
+    {
+      "id": "contracts.core",
+      "kind": "class",
+      "label": "Information foundations",
+      "parent": "contracts"
+    },
+    {
+      "id": "contracts.core.artifacts",
+      "kind": "class",
+      "label": "Scientific artifacts",
+      "parent": "contracts.core"
+    },
+    {
+      "id": "contracts.core.identity",
+      "kind": "entity",
+      "label": "Scientific identity",
+      "parent": "contracts.core"
+    },
+    {
+      "id": "contracts.core.correspondence",
+      "kind": "entity",
+      "label": "Cross-resource correspondence",
+      "parent": "contracts.core"
+    },
+    {
+      "id": "contracts.core.conformance",
+      "kind": "requirement",
+      "label": "Contract conformance",
+      "parent": "contracts.core"
+    },
+    {
+      "id": "contracts.resources",
+      "kind": "class",
+      "label": "Scientific resource contracts",
+      "parent": "contracts"
+    },
+    {
+      "id": "contracts.resources.position-domain",
+      "kind": "class",
+      "label": "PositionDomain",
+      "parent": "contracts.resources",
+      "summary": "Declares which positions belong to an identified reference space and how to interpret them."
+    },
+    {
+      "id": "contracts.resources.topology",
+      "kind": "class",
+      "label": "SpatialTopology",
+      "parent": "contracts.resources",
+      "summary": "Defines directed or undirected movement relationships over a position domain."
+    },
+    {
+      "id": "contracts.resources.obs-vocab",
+      "kind": "class",
+      "label": "ObservationVocabulary",
+      "parent": "contracts.resources"
+    },
+    {
+      "id": "contracts.resources.obs-field",
+      "kind": "class",
+      "label": "CategoricalObservationField",
+      "parent": "contracts.resources",
+      "summary": "Relates positions to categories under declared coverage and cardinality guarantees."
+    },
+    {
+      "id": "contracts.resources.semantic-graph",
+      "kind": "class",
+      "label": "DirectedSemanticGraph",
+      "parent": "contracts.resources",
+      "summary": "Defines directed admissible relations over identified semantic states. Categorical correspondence is explicit when claimed."
+    },
+    {
+      "id": "contracts.task",
+      "kind": "class",
+      "label": "Scientific task information contracts",
+      "parent": "contracts"
+    },
+    {
+      "id": "contracts.task.episode-dataset",
+      "kind": "artifact",
+      "label": "EpisodicExperienceDataset",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.problem",
+      "kind": "class",
+      "label": "Problem",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.problem-dataset",
+      "kind": "artifact",
+      "label": "ProblemDataset",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.solution",
+      "kind": "artifact",
+      "label": "Solution",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.reference",
+      "kind": "artifact",
+      "label": "Reference",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.evaluation",
+      "kind": "artifact",
+      "label": "Evaluation specification",
+      "parent": "contracts.task"
+    },
+    {
+      "id": "contracts.task.acquisition-query",
+      "kind": "entity",
+      "label": "AcquisitionQueryCorrespondence",
+      "parent": "contracts.task",
+      "summary": "Links a query to the actual episode and endpoint context from which acquired knowledge may be restored."
+    },
+    {
+      "id": "contracts.experiment-record",
+      "kind": "artifact",
+      "label": "ExperimentalRecord",
+      "parent": "contracts"
+    },
+    {
+      "id": "substrates",
+      "kind": "class",
+      "label": "Substrates"
+    },
+    {
+      "id": "substrates.contract",
+      "kind": "class",
+      "label": "Substrate",
+      "parent": "substrates"
+    },
+    {
+      "id": "substrates.dagflow",
+      "kind": "entity",
+      "label": "DagFlow",
+      "parent": "substrates"
+    },
+    {
+      "id": "substrates.dungeon",
+      "kind": "entity",
+      "label": "Dungeon",
+      "parent": "substrates"
+    },
+    {
+      "id": "substrates.obsfield",
+      "kind": "entity",
+      "label": "ObsField",
+      "parent": "substrates"
+    },
+    {
+      "id": "substrates.flatworld",
+      "kind": "entity",
+      "label": "FlatWorld",
+      "parent": "substrates"
+    },
+    {
+      "id": "tasks",
+      "kind": "class",
+      "label": "Tasks"
+    },
+    {
+      "id": "tasks.contract",
+      "kind": "class",
+      "label": "Task",
+      "parent": "tasks"
+    },
+    {
+      "id": "tasks.routing",
+      "kind": "class",
+      "label": "Routing formulations",
+      "parent": "tasks"
+    },
+    {
+      "id": "tasks.arena",
+      "kind": "entity",
+      "label": "Arena",
+      "parent": "tasks",
+      "summary": "Generates spatial experience for causal next-observation prediction and relational generalization."
+    },
+    {
+      "id": "tasks.routebind",
+      "kind": "entity",
+      "label": "RouteBind",
+      "parent": "tasks",
+      "summary": "Assesses routes under joint spatial and semantic constraints without prescribing a model."
+    },
+    {
+      "id": "tasks.prospect",
+      "kind": "entity",
+      "label": "Prospect",
+      "parent": "tasks",
+      "summary": "Assesses novel routes from actual prior experience without letting the solver explore the environment during a query."
+    },
+    {
+      "id": "tasks.mazehard",
+      "kind": "entity",
+      "label": "MazeHard",
+      "parent": "tasks",
+      "summary": "Interprets submitted grid masks as routes without silently repairing them; reports scientific route metrics separately from benchmark label accuracy."
+    },
+    {
+      "id": "models",
+      "kind": "class",
+      "label": "Scientific models"
+    },
+    {
+      "id": "models.contract",
+      "kind": "class",
+      "label": "Scientific model",
+      "parent": "models"
+    },
+    {
+      "id": "models.tem",
+      "kind": "entity",
+      "label": "TEM",
+      "parent": "models"
+    },
+    {
+      "id": "models.tem.formulation",
+      "kind": "entity",
+      "label": "Scientific formulation",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem.architecture",
+      "kind": "entity",
+      "label": "Computational architecture",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem.state-lifecycle",
+      "kind": "entity",
+      "label": "State and lifecycle",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem.learning",
+      "kind": "function",
+      "label": "Learning",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem.configuration",
+      "kind": "artifact",
+      "label": "Configuration",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem.verification",
+      "kind": "function",
+      "label": "Verification",
+      "parent": "models.tem"
+    },
+    {
+      "id": "models.tem-t",
+      "kind": "entity",
+      "label": "TEM-t",
+      "parent": "models"
+    },
+    {
+      "id": "models.tem-t.formulation",
+      "kind": "entity",
+      "label": "Scientific formulation",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.tem-t.architecture",
+      "kind": "entity",
+      "label": "Computational architecture",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.tem-t.state-lifecycle",
+      "kind": "entity",
+      "label": "State and lifecycle",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.tem-t.learning",
+      "kind": "function",
+      "label": "Learning",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.tem-t.configuration",
+      "kind": "artifact",
+      "label": "Configuration",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.tem-t.verification",
+      "kind": "function",
+      "label": "Verification",
+      "parent": "models.tem-t"
+    },
+    {
+      "id": "models.hrm-act",
+      "kind": "entity",
+      "label": "HRM-ACT",
+      "parent": "models",
+      "summary": "Released hierarchical reasoning reference with learned halt/continue during training and maximum-budget evaluation."
+    },
+    {
+      "id": "models.hrm-act.formulation",
+      "kind": "entity",
+      "label": "Scientific formulation",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-act.architecture",
+      "kind": "entity",
+      "label": "Computational architecture",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-act.state-lifecycle",
+      "kind": "entity",
+      "label": "State and lifecycle",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-act.learning",
+      "kind": "function",
+      "label": "Learning",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-act.configuration",
+      "kind": "artifact",
+      "label": "Configuration",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-act.verification",
+      "kind": "function",
+      "label": "Verification",
+      "parent": "models.hrm-act"
+    },
+    {
+      "id": "models.hrm-rl",
+      "kind": "entity",
+      "label": "HRM-RL",
+      "parent": "models",
+      "summary": "Selected direction for learning when to continue internal reasoning or halt. The reward, controller observation and learning algorithm are not settled."
+    },
+    {
+      "id": "models.hrm-rl.formulation",
+      "kind": "entity",
+      "label": "Scientific formulation",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.hrm-rl.architecture",
+      "kind": "entity",
+      "label": "Computational architecture",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.hrm-rl.state-lifecycle",
+      "kind": "entity",
+      "label": "State and lifecycle",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.hrm-rl.learning",
+      "kind": "function",
+      "label": "Learning",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.hrm-rl.configuration",
+      "kind": "artifact",
+      "label": "Configuration",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.hrm-rl.verification",
+      "kind": "function",
+      "label": "Verification",
+      "parent": "models.hrm-rl"
+    },
+    {
+      "id": "models.rcmm",
+      "kind": "entity",
+      "label": "RCMM",
+      "parent": "models",
+      "summary": "Acquires environmental knowledge from actual experience and uses it to construct and revise hypothetical routes. Controller integration and complete-route decoding are not yet operationally defined."
+    },
+    {
+      "id": "models.rcmm.formulation",
+      "kind": "entity",
+      "label": "Scientific formulation",
+      "parent": "models.rcmm"
+    },
+    {
+      "id": "models.rcmm.architecture",
+      "kind": "entity",
+      "label": "Computational architecture",
+      "parent": "models.rcmm"
+    },
+    {
+      "id": "models.rcmm.acquisition",
+      "kind": "function",
+      "label": "Environmental acquisition",
+      "parent": "models.rcmm",
+      "summary": "Builds compatible experiential memory and endpoint context from actual experience using the selected TEM-t mechanisms."
+    },
+    {
+      "id": "models.rcmm.reasoning",
+      "kind": "function",
+      "label": "Prospective reasoning",
+      "parent": "models.rcmm",
+      "summary": "Runs internal segments that may revise or replace a route candidate while leaving retained knowledge unchanged. A segment is not a movement."
+    },
+    {
+      "id": "models.rcmm.control",
+      "kind": "function",
+      "label": "Cognitive control",
+      "parent": "models.rcmm",
+      "summary": "CONTINUE requests another internal segment; HALT submits the current candidate. Exact controller observation and decision timing remain open."
+    },
+    {
+      "id": "models.rcmm.retained-state",
+      "kind": "entity",
+      "label": "State and lifecycle",
+      "parent": "models.rcmm",
+      "summary": "Preserves the acquired bank, endpoint, actual sensory encoding and interpreting context across independent queries."
+    },
+    {
+      "id": "models.rcmm.learning",
+      "kind": "function",
+      "label": "Learning",
+      "parent": "models.rcmm",
+      "summary": "Separates acquisition from parameter learning. Integrated reasoning, decoding and controller credit remain open."
+    },
+    {
+      "id": "models.rcmm.configuration",
+      "kind": "artifact",
+      "label": "Configuration",
+      "parent": "models.rcmm"
+    },
+    {
+      "id": "models.rcmm.verification",
+      "kind": "function",
+      "label": "Verification",
+      "parent": "models.rcmm"
+    },
+    {
+      "id": "models.rcmm.extended-integration",
+      "kind": "entity",
+      "label": "Extended cognitive integration",
+      "parent": "models.rcmm"
+    },
+    {
+      "id": "models.rcmm.prefix-stop",
+      "kind": "entity",
+      "label": "Prefix/STOP baseline",
+      "parent": "models.rcmm",
+      "summary": "Historical TEM-t/GRU comparator with movement-prefix generation and STOP; it does not govern the corrected RCMM formulation."
+    },
+    {
+      "id": "mechanisms",
+      "kind": "class",
+      "label": "Computational mechanisms"
+    },
+    {
+      "id": "mechanisms.contract",
+      "kind": "class",
+      "label": "Computational mechanism",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.classification",
+      "kind": "entity",
+      "label": "Computational classification",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.representation",
+      "kind": "class",
+      "label": "Representation computation",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.representation.transformations",
+      "kind": "class",
+      "label": "Representation operations",
+      "parent": "mechanisms.representation"
+    },
+    {
+      "id": "mechanisms.representation.tem-sensory-filtering",
+      "kind": "function",
+      "label": "TEM sensory filtering and conjunction",
+      "parent": "mechanisms.representation"
+    },
+    {
+      "id": "mechanisms.state-estimation",
+      "kind": "class",
+      "label": "State estimation",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.state-estimation.gaussian-fusion",
+      "kind": "function",
+      "label": "Normalized Gaussian fusion",
+      "parent": "mechanisms.state-estimation"
+    },
+    {
+      "id": "mechanisms.state-estimation.gated-categorical-filtering",
+      "kind": "function",
+      "label": "Gated categorical-state filtering",
+      "parent": "mechanisms.state-estimation"
+    },
+    {
+      "id": "mechanisms.recurrence",
+      "kind": "class",
+      "label": "Recurrent computation",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.recurrence.tem-structural-propagation",
+      "kind": "function",
+      "label": "TEM structural propagation",
+      "parent": "mechanisms.recurrence"
+    },
+    {
+      "id": "mechanisms.recurrence.action-conditioned-recurrence",
+      "kind": "function",
+      "label": "Action-conditioned positional recurrence",
+      "parent": "mechanisms.recurrence"
+    },
+    {
+      "id": "mechanisms.recurrence.hierarchical-recurrence",
+      "kind": "function",
+      "label": "Coupled hierarchical recurrence",
+      "parent": "mechanisms.recurrence"
+    },
+    {
+      "id": "mechanisms.recurrence.gru-recurrence",
+      "kind": "function",
+      "label": "GRU recurrence",
+      "parent": "mechanisms.recurrence"
+    },
+    {
+      "id": "mechanisms.memory",
+      "kind": "class",
+      "label": "Memory computation",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.memory.foundations",
+      "kind": "entity",
+      "label": "Memory foundations",
+      "parent": "mechanisms.memory"
+    },
+    {
+      "id": "mechanisms.memory.associative",
+      "kind": "class",
+      "label": "Associative memory",
+      "parent": "mechanisms.memory"
+    },
+    {
+      "id": "mechanisms.memory.associative.attractor-retrieval",
+      "kind": "function",
+      "label": "Scheduled attractor retrieval",
+      "parent": "mechanisms.memory.associative"
+    },
+    {
+      "id": "mechanisms.memory.associative.oriented-update",
+      "kind": "function",
+      "label": "Oriented associative update",
+      "parent": "mechanisms.memory.associative"
+    },
+    {
+      "id": "mechanisms.memory.experience-bank",
+      "kind": "class",
+      "label": "Experiential memory bank",
+      "parent": "mechanisms.memory"
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.paired-bank",
+      "kind": "artifact",
+      "label": "Paired experiential bank",
+      "parent": "mechanisms.memory.experience-bank"
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.bank-admission",
+      "kind": "function",
+      "label": "Experiential bank admission",
+      "parent": "mechanisms.memory.experience-bank"
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.position-key-attention",
+      "kind": "function",
+      "label": "Position-key sensory attention",
+      "parent": "mechanisms.memory.experience-bank"
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "kind": "function",
+      "label": "Joint-cue landmark retrieval and correction",
+      "parent": "mechanisms.memory.experience-bank"
+    },
+    {
+      "id": "mechanisms.control",
+      "kind": "class",
+      "label": "Computation control",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "mechanisms.control.foundations",
+      "kind": "entity",
+      "label": "Computation-control foundations",
+      "parent": "mechanisms.control"
+    },
+    {
+      "id": "mechanisms.control.bounded-halting",
+      "kind": "function",
+      "label": "Bounded halt/continue control",
+      "parent": "mechanisms.control"
+    },
+    {
+      "id": "mechanisms.control.reinforcement-control",
+      "kind": "function",
+      "label": "Reinforcement-based computation control",
+      "parent": "mechanisms.control",
+      "summary": "Candidate MC-14 mechanism for reinforcement-based selection of internal cognitive actions; not an admitted reusable capability."
+    },
+    {
+      "id": "mechanisms.traversal",
+      "kind": "function",
+      "label": "Spatial traversal computation",
+      "parent": "mechanisms"
+    },
+    {
+      "id": "learning",
+      "kind": "class",
+      "label": "Learning"
+    },
+    {
+      "id": "learning.procedure",
+      "kind": "class",
+      "label": "Learning procedure",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.supervised",
+      "kind": "class",
+      "label": "Supervised and predictive learning",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.rl",
+      "kind": "class",
+      "label": "Reinforcement learning",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.associative",
+      "kind": "class",
+      "label": "Associative learning",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.credit",
+      "kind": "class",
+      "label": "Credit assignment",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.credit.foundations",
+      "kind": "entity",
+      "label": "Credit assignment foundations",
+      "parent": "learning.credit"
+    },
+    {
+      "id": "learning.credit.backpropagation",
+      "kind": "function",
+      "label": "Backpropagation",
+      "parent": "learning.credit"
+    },
+    {
+      "id": "learning.credit.alternatives",
+      "kind": "class",
+      "label": "Alternative credit assignment",
+      "parent": "learning.credit"
+    },
+    {
+      "id": "learning.optimization",
+      "kind": "class",
+      "label": "Parameter optimization",
+      "parent": "learning"
+    },
+    {
+      "id": "learning.optimization.foundations",
+      "kind": "entity",
+      "label": "Optimization foundations",
+      "parent": "learning.optimization"
+    },
+    {
+      "id": "learning.optimization.adam",
+      "kind": "function",
+      "label": "Adam",
+      "parent": "learning.optimization"
+    },
+    {
+      "id": "learning.optimization.adam-atan2",
+      "kind": "function",
+      "label": "Adam-atan2",
+      "parent": "learning.optimization"
+    },
+    {
+      "id": "learning.optimization.sparse-signsgd",
+      "kind": "function",
+      "label": "Sparse SignSGD",
+      "parent": "learning.optimization"
+    },
+    {
+      "id": "learning.execution",
+      "kind": "function",
+      "label": "Learning execution",
+      "parent": "learning"
+    },
+    {
+      "id": "execution",
+      "kind": "class",
+      "label": "Data consumption and task–model bindings"
+    },
+    {
+      "id": "execution.data",
+      "kind": "class",
+      "label": "Data consumption",
+      "parent": "execution"
+    },
+    {
+      "id": "execution.data.foundations",
+      "kind": "entity",
+      "label": "Consumption foundations",
+      "parent": "execution.data"
+    },
+    {
+      "id": "execution.data.structured",
+      "kind": "function",
+      "label": "Structured consumption",
+      "parent": "execution.data"
+    },
+    {
+      "id": "execution.data.episodic",
+      "kind": "function",
+      "label": "Episodic consumption",
+      "parent": "execution.data"
+    },
+    {
+      "id": "execution.data.interactive",
+      "kind": "function",
+      "label": "Interactive access",
+      "parent": "execution.data"
+    },
+    {
+      "id": "execution.data.partition-integrity",
+      "kind": "requirement",
+      "label": "Partition integrity",
+      "parent": "execution.data"
+    },
+    {
+      "id": "execution.task-model",
+      "kind": "class",
+      "label": "Task–model binding",
+      "parent": "execution"
+    },
+    {
+      "id": "execution.task-model.foundations",
+      "kind": "entity",
+      "label": "Binding foundations",
+      "parent": "execution.task-model"
+    },
+    {
+      "id": "execution.task-model.profiles",
+      "kind": "class",
+      "label": "Binding profiles",
+      "parent": "execution.task-model"
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory",
+      "kind": "entity",
+      "label": "Attractor-memory prediction",
+      "parent": "execution.task-model.profiles"
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank",
+      "kind": "entity",
+      "label": "Paired-bank prediction",
+      "parent": "execution.task-model.profiles"
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask",
+      "kind": "entity",
+      "label": "Grid-mask routing",
+      "parent": "execution.task-model.profiles"
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded",
+      "kind": "entity",
+      "label": "Acquisition-grounded routing",
+      "parent": "execution.task-model.profiles"
+    },
+    {
+      "id": "experiments",
+      "kind": "class",
+      "label": "Scientific investigations"
+    },
+    {
+      "id": "experiments.composition",
+      "kind": "class",
+      "label": "Experiment",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.evaluation",
+      "kind": "class",
+      "label": "Scientific evaluation",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.evaluation.methodology",
+      "kind": "function",
+      "label": "Evaluation methodology",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.reproduction-comparability",
+      "kind": "requirement",
+      "label": "Scientific reproduction and comparability",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.aggregation",
+      "kind": "function",
+      "label": "Aggregate evaluation",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.generalization-exposure",
+      "kind": "requirement",
+      "label": "Generalization and exposure",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.prospect-compositional-exposure",
+      "kind": "requirement",
+      "label": "Prospect compositional exposure",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.memory-dependence",
+      "kind": "requirement",
+      "label": "Memory-dependence controls",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.evaluation.reasoning-efficiency",
+      "kind": "requirement",
+      "label": "Reasoning efficiency and computation-control qualification",
+      "parent": "experiments.evaluation"
+    },
+    {
+      "id": "experiments.reproducibility",
+      "kind": "requirement",
+      "label": "Scientific reproducibility",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.associative-memory",
+      "kind": "entity",
+      "label": "Associative memory reproduction",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.attention-memory",
+      "kind": "entity",
+      "label": "Attention-based memory generalization",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.hierarchical-reasoning",
+      "kind": "entity",
+      "label": "Hierarchical reasoning and iterative refinement",
+      "parent": "experiments"
+    },
+    {
+      "id": "experiments.adaptive-computation",
+      "kind": "entity",
+      "label": "Adaptive computation and reasoning effort",
+      "parent": "experiments",
+      "summary": "Investigates whether learned internal stopping changes the quality–effort tradeoff relative to released maximum-budget HRM-ACT."
+    },
+    {
+      "id": "experiments.semantic-routing",
+      "kind": "entity",
+      "label": "Semantic routing",
+      "parent": "experiments",
+      "summary": "Uses the bounded RouteBind evidence regime; HRM-RL is a proposed pairing, not a selected model."
+    },
+    {
+      "id": "experiments.prospective-reasoning",
+      "kind": "entity",
+      "label": "Prospective route reasoning",
+      "parent": "experiments",
+      "summary": "Tests whether acquired knowledge supports novel optimal routes without further exploration. The integrated controller condition is gated on separate qualification."
+    },
+    {
+      "id": "models.rcmm.candidate-decoder",
+      "kind": "function",
+      "label": "Complete route candidate decoding",
+      "parent": "models.rcmm.reasoning",
+      "summary": "Produces a complete revisable route candidate from permitted internal state and retained context. Representation, initialization, capacity, work limits and failure semantics remain open."
+    },
+    {
+      "id": "models.rcmm.segment-budget",
+      "kind": "requirement",
+      "label": "Independent reasoning-segment budget",
+      "parent": "models.rcmm.control",
+      "summary": "Require an explicit positive integer limit on executed reasoning segments. The limit neither counts nor bounds route movements; exact decision timing remains open."
+    },
+    {
+      "id": "experiments.evaluation.controller-qualification",
+      "kind": "requirement",
+      "label": "MC-14 scientific qualification",
+      "parent": "experiments.evaluation.reasoning-efficiency",
+      "summary": "Require successful prespecified quality–effort qualification before empirical reliance on the transferred controller in integrated Prospect–RCMM. No result or acceptance margin is established."
+    }
+  ],
+  "assertions": [
+    {
+      "id": "foundations.science-arch-is-part-of-foundations.ehp",
+      "source": "foundations.science-arch",
+      "predicate": "isPartOf",
+      "target": "foundations.ehp",
+      "evidence": [
+        {
+          "source": "specs/foundations/science-arch.md",
+          "locator": "Scientific architecture"
+        }
+      ]
+    },
+    {
+      "id": "foundations.software-arch-is-part-of-foundations.ehp",
+      "source": "foundations.software-arch",
+      "predicate": "isPartOf",
+      "target": "foundations.ehp",
+      "evidence": [
+        {
+          "source": "specs/foundations/software-arch.md",
+          "locator": "Software architecture"
+        }
+      ]
+    },
+    {
+      "id": "foundations.config-is-part-of-foundations.software-arch",
+      "source": "foundations.config",
+      "predicate": "isPartOf",
+      "target": "foundations.software-arch",
+      "evidence": [
+        {
+          "source": "specs/foundations/config.md",
+          "locator": "Configuration architecture"
+        }
+      ]
+    },
+    {
+      "id": "contracts.resources.topology-references-contracts.resources.position-domain",
+      "source": "contracts.resources.topology",
+      "predicate": "references",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/contracts/resources/topology.md",
+          "locator": "SpatialTopology"
+        }
+      ]
+    },
+    {
+      "id": "contracts.resources.obs-field-references-contracts.resources.position-domain",
+      "source": "contracts.resources.obs-field",
+      "predicate": "references",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/contracts/resources/obs-field.md",
+          "locator": "CategoricalObservationField"
+        }
+      ]
+    },
+    {
+      "id": "contracts.resources.obs-field-references-contracts.resources.obs-vocab",
+      "source": "contracts.resources.obs-field",
+      "predicate": "references",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/contracts/resources/obs-field.md",
+          "locator": "CategoricalObservationField"
+        }
+      ]
+    },
+    {
+      "id": "contracts.resources.semantic-graph-references-contracts.resources.obs-vocab",
+      "source": "contracts.resources.semantic-graph",
+      "predicate": "references",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/contracts/resources/semantic-graph.md",
+          "locator": "DirectedSemanticGraph"
+        }
+      ]
+    },
+    {
+      "id": "contracts.core.correspondence-references-contracts.resources.position-domain",
+      "source": "contracts.core.correspondence",
+      "predicate": "references",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/contracts/core/correspondence.md",
+          "locator": "Cross-resource correspondence"
+        }
+      ]
+    },
+    {
+      "id": "contracts.core.correspondence-references-contracts.resources.obs-vocab",
+      "source": "contracts.core.correspondence",
+      "predicate": "references",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/contracts/core/correspondence.md",
+          "locator": "Cross-resource correspondence"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.problem-is-part-of-contracts.task.problem-dataset",
+      "source": "contracts.task.problem",
+      "predicate": "isPartOf",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/problem.md",
+          "locator": "Problem"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.problem-dataset-references-contracts.task.reference",
+      "source": "contracts.task.problem-dataset",
+      "predicate": "references",
+      "target": "contracts.task.reference",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/problem-dataset.md",
+          "locator": "ProblemDataset"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.solution-references-contracts.task.problem",
+      "source": "contracts.task.solution",
+      "predicate": "references",
+      "target": "contracts.task.problem",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/solution.md",
+          "locator": "Solution"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.solution-references-contracts.resources.topology",
+      "source": "contracts.task.solution",
+      "predicate": "references",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/solution.md",
+          "locator": "Solution"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.solution-references-contracts.resources.obs-vocab",
+      "source": "contracts.task.solution",
+      "predicate": "references",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/solution.md",
+          "locator": "Solution"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.episode-dataset-references-contracts.core.identity",
+      "source": "contracts.task.episode-dataset",
+      "predicate": "references",
+      "target": "contracts.core.identity",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/episode-dataset.md",
+          "locator": "EpisodicExperienceDataset"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.evaluation-requires-contracts.task.reference",
+      "source": "contracts.task.evaluation",
+      "predicate": "requires",
+      "target": "contracts.task.reference",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/evaluation.md",
+          "locator": "Evaluation specification"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.acquisition-query-references-contracts.task.episode-dataset",
+      "source": "contracts.task.acquisition-query",
+      "predicate": "references",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/acquisition-query.md",
+          "locator": "AcquisitionQueryCorrespondence"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.acquisition-query-references-contracts.task.problem",
+      "source": "contracts.task.acquisition-query",
+      "predicate": "references",
+      "target": "contracts.task.problem",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/acquisition-query.md",
+          "locator": "AcquisitionQueryCorrespondence"
+        }
+      ]
+    },
+    {
+      "id": "contracts.core.conformance-validated-by-foundations.verification",
+      "source": "contracts.core.conformance",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/contracts/core/conformance.md",
+          "locator": "Contract conformance"
+        }
+      ]
+    },
+    {
+      "id": "substrates.flatworld-type-substrates.contract",
+      "source": "substrates.flatworld",
+      "predicate": "type",
+      "target": "substrates.contract",
+      "evidence": [
+        {
+          "source": "specs/substrates/flatworld.md",
+          "locator": "FlatWorld"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dungeon-type-substrates.contract",
+      "source": "substrates.dungeon",
+      "predicate": "type",
+      "target": "substrates.contract",
+      "evidence": [
+        {
+          "source": "specs/substrates/dungeon.md",
+          "locator": "Dungeon"
+        }
+      ]
+    },
+    {
+      "id": "substrates.obsfield-type-substrates.contract",
+      "source": "substrates.obsfield",
+      "predicate": "type",
+      "target": "substrates.contract",
+      "evidence": [
+        {
+          "source": "specs/substrates/obsfield.md",
+          "locator": "ObsField"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dagflow-type-substrates.contract",
+      "source": "substrates.dagflow",
+      "predicate": "type",
+      "target": "substrates.contract",
+      "evidence": [
+        {
+          "source": "specs/substrates/dagflow.md",
+          "locator": "DagFlow"
+        }
+      ]
+    },
+    {
+      "id": "substrates.flatworld-has-output-contracts.resources.position-domain",
+      "source": "substrates.flatworld",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/substrates/flatworld.md",
+          "locator": "FlatWorld"
+        }
+      ]
+    },
+    {
+      "id": "substrates.flatworld-has-output-contracts.resources.topology",
+      "source": "substrates.flatworld",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/substrates/flatworld.md",
+          "locator": "FlatWorld"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dungeon-has-output-contracts.resources.position-domain",
+      "source": "substrates.dungeon",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/substrates/dungeon.md",
+          "locator": "Dungeon"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dungeon-has-output-contracts.resources.topology",
+      "source": "substrates.dungeon",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/substrates/dungeon.md",
+          "locator": "Dungeon"
+        }
+      ]
+    },
+    {
+      "id": "substrates.obsfield-has-input-contracts.resources.position-domain",
+      "source": "substrates.obsfield",
+      "predicate": "hasInput",
+      "target": "contracts.resources.position-domain",
+      "evidence": [
+        {
+          "source": "specs/substrates/obsfield.md",
+          "locator": "ObsField"
+        }
+      ]
+    },
+    {
+      "id": "substrates.obsfield-has-input-contracts.resources.obs-vocab",
+      "source": "substrates.obsfield",
+      "predicate": "hasInput",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/substrates/obsfield.md",
+          "locator": "ObsField"
+        }
+      ]
+    },
+    {
+      "id": "substrates.obsfield-has-output-contracts.resources.obs-vocab",
+      "source": "substrates.obsfield",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/substrates/obsfield.md",
+          "locator": "ObsField"
+        }
+      ]
+    },
+    {
+      "id": "substrates.obsfield-has-output-contracts.resources.obs-field",
+      "source": "substrates.obsfield",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.obs-field",
+      "evidence": [
+        {
+          "source": "specs/substrates/obsfield.md",
+          "locator": "ObsField"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dagflow-has-input-contracts.resources.obs-vocab",
+      "source": "substrates.dagflow",
+      "predicate": "hasInput",
+      "target": "contracts.resources.obs-vocab",
+      "evidence": [
+        {
+          "source": "specs/substrates/dagflow.md",
+          "locator": "DagFlow"
+        }
+      ]
+    },
+    {
+      "id": "substrates.dagflow-has-output-contracts.resources.semantic-graph",
+      "source": "substrates.dagflow",
+      "predicate": "hasOutput",
+      "target": "contracts.resources.semantic-graph",
+      "evidence": [
+        {
+          "source": "specs/substrates/dagflow.md",
+          "locator": "DagFlow"
+        }
+      ]
+    },
+    {
+      "id": "tasks.arena-type-tasks.contract",
+      "source": "tasks.arena",
+      "predicate": "type",
+      "target": "tasks.contract",
+      "evidence": [
+        {
+          "source": "specs/tasks/arena.md",
+          "locator": "Arena"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-type-tasks.contract",
+      "source": "tasks.routebind",
+      "predicate": "type",
+      "target": "tasks.contract",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-type-tasks.contract",
+      "source": "tasks.prospect",
+      "predicate": "type",
+      "target": "tasks.contract",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-type-tasks.contract",
+      "source": "tasks.mazehard",
+      "predicate": "type",
+      "target": "tasks.contract",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-type-tasks.routing",
+      "source": "tasks.routebind",
+      "predicate": "type",
+      "target": "tasks.routing",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-type-tasks.routing",
+      "source": "tasks.prospect",
+      "predicate": "type",
+      "target": "tasks.routing",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-type-tasks.routing",
+      "source": "tasks.mazehard",
+      "predicate": "type",
+      "target": "tasks.routing",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.arena-has-input-contracts.resources.topology",
+      "source": "tasks.arena",
+      "predicate": "hasInput",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/tasks/arena.md",
+          "locator": "Arena"
+        }
+      ]
+    },
+    {
+      "id": "tasks.arena-has-input-contracts.resources.obs-field",
+      "source": "tasks.arena",
+      "predicate": "hasInput",
+      "target": "contracts.resources.obs-field",
+      "evidence": [
+        {
+          "source": "specs/tasks/arena.md",
+          "locator": "Arena"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-has-input-contracts.resources.topology",
+      "source": "tasks.routebind",
+      "predicate": "hasInput",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-has-input-contracts.resources.obs-field",
+      "source": "tasks.routebind",
+      "predicate": "hasInput",
+      "target": "contracts.resources.obs-field",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-has-input-contracts.resources.semantic-graph",
+      "source": "tasks.routebind",
+      "predicate": "hasInput",
+      "target": "contracts.resources.semantic-graph",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-has-input-contracts.resources.topology",
+      "source": "tasks.prospect",
+      "predicate": "hasInput",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-has-input-contracts.resources.obs-field",
+      "source": "tasks.prospect",
+      "predicate": "hasInput",
+      "target": "contracts.resources.obs-field",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-has-input-contracts.resources.semantic-graph",
+      "source": "tasks.prospect",
+      "predicate": "hasInput",
+      "target": "contracts.resources.semantic-graph",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-uses-contracts.resources.topology",
+      "source": "tasks.mazehard",
+      "predicate": "uses",
+      "target": "contracts.resources.topology",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.arena-has-output-contracts.task.episode-dataset",
+      "source": "tasks.arena",
+      "predicate": "hasOutput",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/tasks/arena.md",
+          "locator": "Arena"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-has-output-contracts.task.episode-dataset",
+      "source": "tasks.prospect",
+      "predicate": "hasOutput",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-has-output-contracts.task.problem-dataset",
+      "source": "tasks.routebind",
+      "predicate": "hasOutput",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-has-output-contracts.task.problem-dataset",
+      "source": "tasks.prospect",
+      "predicate": "hasOutput",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-has-output-contracts.task.problem-dataset",
+      "source": "tasks.mazehard",
+      "predicate": "hasOutput",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.contract-has-output-contracts.task.evaluation",
+      "source": "tasks.contract",
+      "predicate": "hasOutput",
+      "target": "contracts.task.evaluation",
+      "evidence": [
+        {
+          "source": "specs/tasks/contract.md",
+          "locator": "Task"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-uses-contracts.task.acquisition-query",
+      "source": "tasks.prospect",
+      "predicate": "uses",
+      "target": "contracts.task.acquisition-query",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.arena-validated-by-foundations.verification",
+      "source": "tasks.arena",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/tasks/arena.md",
+          "locator": "Arena"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-validated-by-foundations.verification",
+      "source": "tasks.mazehard",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-validated-by-foundations.verification",
+      "source": "tasks.routebind",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-validated-by-foundations.verification",
+      "source": "tasks.prospect",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-type-models.contract",
+      "source": "models.tem",
+      "predicate": "type",
+      "target": "models.contract",
+      "evidence": [
+        {
+          "source": "specs/models/tem/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t-type-models.contract",
+      "source": "models.tem-t",
+      "predicate": "type",
+      "target": "models.contract",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act-type-models.contract",
+      "source": "models.hrm-act",
+      "predicate": "type",
+      "target": "models.contract",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl-type-models.contract",
+      "source": "models.hrm-rl",
+      "predicate": "type",
+      "target": "models.contract",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm-type-models.contract",
+      "source": "models.rcmm",
+      "predicate": "type",
+      "target": "models.contract",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-mechanisms.recurrence.tem-structural-propagation",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.tem-structural-propagation",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-mechanisms.representation.tem-sensory-filtering",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.representation.tem-sensory-filtering",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-mechanisms.memory.associative.attractor-retrieval",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.memory.associative.attractor-retrieval",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-mechanisms.memory.associative.oriented-update",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.memory.associative.oriented-update",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-mechanisms.state-estimation.gaussian-fusion",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.state-estimation.gaussian-fusion",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.architecture-uses-mechanisms.recurrence.action-conditioned-recurrence",
+      "source": "models.tem-t.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.action-conditioned-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.architecture-uses-mechanisms.memory.experience-bank.bank-admission",
+      "source": "models.tem-t.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.bank-admission",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.architecture-uses-mechanisms.memory.experience-bank.position-key-attention",
+      "source": "models.tem-t.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.position-key-attention",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.architecture-uses-mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "source": "models.tem-t.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.paired-bank-is-part-of-models.tem-t.state-lifecycle",
+      "source": "mechanisms.memory.experience-bank.paired-bank",
+      "predicate": "isPartOf",
+      "target": "models.tem-t.state-lifecycle",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/paired-bank.md",
+          "locator": "Paired experiential bank"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.architecture-uses-mechanisms.recurrence.hierarchical-recurrence",
+      "source": "models.hrm-act.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.hierarchical-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.architecture-uses-mechanisms.control.bounded-halting",
+      "source": "models.hrm-act.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.control.bounded-halting",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl.architecture-uses-mechanisms.recurrence.hierarchical-recurrence",
+      "source": "models.hrm-rl.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.hierarchical-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-is-part-of-models.rcmm",
+      "source": "models.rcmm.acquisition",
+      "predicate": "isPartOf",
+      "target": "models.rcmm",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "rcmm-reasoning-composition",
+      "source": "models.rcmm.reasoning",
+      "predicate": "isPartOf",
+      "target": "models.rcmm",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.control-is-part-of-models.rcmm",
+      "source": "models.rcmm.control",
+      "predicate": "isPartOf",
+      "target": "models.rcmm",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/control.md",
+          "locator": "Cognitive control"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-has-input-contracts.task.episode-dataset",
+      "source": "models.rcmm.acquisition",
+      "predicate": "hasInput",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-uses-mechanisms.recurrence.action-conditioned-recurrence",
+      "source": "models.rcmm.acquisition",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.action-conditioned-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-uses-mechanisms.memory.experience-bank.bank-admission",
+      "source": "models.rcmm.acquisition",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.bank-admission",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-uses-mechanisms.memory.experience-bank.position-key-attention",
+      "source": "models.rcmm.acquisition",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.position-key-attention",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-uses-mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "source": "models.rcmm.acquisition",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.acquisition-has-output-models.rcmm.retained-state",
+      "source": "models.rcmm.acquisition",
+      "predicate": "hasOutput",
+      "target": "models.rcmm.retained-state",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/acquisition.md",
+          "locator": "Environmental acquisition"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.reasoning-has-input-models.rcmm.retained-state",
+      "source": "models.rcmm.reasoning",
+      "predicate": "hasInput",
+      "target": "models.rcmm.retained-state",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.reasoning-constrained-by-tasks.prospect",
+      "source": "models.rcmm.reasoning",
+      "predicate": "constrainedBy",
+      "target": "tasks.prospect",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.control-uses-mechanisms.control.reinforcement-control",
+      "source": "models.rcmm.control",
+      "predicate": "uses",
+      "target": "mechanisms.control.reinforcement-control",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/control.md",
+          "locator": "Cognitive control"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.control-constrained-by-experiments.evaluation.reasoning-efficiency",
+      "source": "models.rcmm.control",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reasoning-efficiency",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/control.md",
+          "locator": "Cognitive control"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.prefix-stop-uses-mechanisms.recurrence.action-conditioned-recurrence",
+      "source": "models.rcmm.prefix-stop",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.action-conditioned-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/prefix-stop.md",
+          "locator": "Prefix/STOP baseline"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.prefix-stop-uses-mechanisms.memory.experience-bank.position-key-attention",
+      "source": "models.rcmm.prefix-stop",
+      "predicate": "uses",
+      "target": "mechanisms.memory.experience-bank.position-key-attention",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/prefix-stop.md",
+          "locator": "Prefix/STOP baseline"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.prefix-stop-uses-mechanisms.recurrence.gru-recurrence",
+      "source": "models.rcmm.prefix-stop",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.gru-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/prefix-stop.md",
+          "locator": "Prefix/STOP baseline"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.prefix-stop-uses-learning.supervised",
+      "source": "models.rcmm.prefix-stop",
+      "predicate": "uses",
+      "target": "learning.supervised",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/prefix-stop.md",
+          "locator": "Prefix/STOP baseline"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.formulation-was-influenced-by-models.tem-t.formulation",
+      "source": "models.rcmm.formulation",
+      "predicate": "wasInfluencedBy",
+      "target": "models.tem-t.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-validated-by-models.tem.verification",
+      "source": "models.tem",
+      "predicate": "validatedBy",
+      "target": "models.tem.verification",
+      "evidence": [
+        {
+          "source": "specs/models/tem/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t-validated-by-models.tem-t.verification",
+      "source": "models.tem-t",
+      "predicate": "validatedBy",
+      "target": "models.tem-t.verification",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act-validated-by-models.hrm-act.verification",
+      "source": "models.hrm-act",
+      "predicate": "validatedBy",
+      "target": "models.hrm-act.verification",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl-validated-by-models.hrm-rl.verification",
+      "source": "models.hrm-rl",
+      "predicate": "validatedBy",
+      "target": "models.hrm-rl.verification",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm-validated-by-models.rcmm.verification",
+      "source": "models.rcmm",
+      "predicate": "validatedBy",
+      "target": "models.rcmm.verification",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.learning-uses-learning.supervised",
+      "source": "models.tem.learning",
+      "predicate": "uses",
+      "target": "learning.supervised",
+      "evidence": [
+        {
+          "source": "specs/models/tem/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.learning-uses-learning.associative",
+      "source": "models.tem.learning",
+      "predicate": "uses",
+      "target": "learning.associative",
+      "evidence": [
+        {
+          "source": "specs/models/tem/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.learning-uses-learning.credit.backpropagation",
+      "source": "models.tem.learning",
+      "predicate": "uses",
+      "target": "learning.credit.backpropagation",
+      "evidence": [
+        {
+          "source": "specs/models/tem/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.learning-uses-learning.supervised",
+      "source": "models.tem-t.learning",
+      "predicate": "uses",
+      "target": "learning.supervised",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.learning-uses-learning.credit.backpropagation",
+      "source": "models.tem-t.learning",
+      "predicate": "uses",
+      "target": "learning.credit.backpropagation",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.learning-uses-learning.optimization.adam",
+      "source": "models.tem-t.learning",
+      "predicate": "uses",
+      "target": "learning.optimization.adam",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.learning-uses-learning.associative",
+      "source": "models.tem-t.learning",
+      "predicate": "uses",
+      "target": "learning.associative",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.learning-uses-learning.supervised",
+      "source": "models.hrm-act.learning",
+      "predicate": "uses",
+      "target": "learning.supervised",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.learning-uses-learning.credit.backpropagation",
+      "source": "models.hrm-act.learning",
+      "predicate": "uses",
+      "target": "learning.credit.backpropagation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.learning-uses-learning.optimization.adam-atan2",
+      "source": "models.hrm-act.learning",
+      "predicate": "uses",
+      "target": "learning.optimization.adam-atan2",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.learning-uses-learning.optimization.sparse-signsgd",
+      "source": "models.hrm-act.learning",
+      "predicate": "uses",
+      "target": "learning.optimization.sparse-signsgd",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl.learning-uses-learning.rl",
+      "source": "models.hrm-rl.learning",
+      "predicate": "uses",
+      "target": "learning.rl",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl.architecture-uses-mechanisms.control.reinforcement-control",
+      "source": "models.hrm-rl.architecture",
+      "predicate": "uses",
+      "target": "mechanisms.control.reinforcement-control",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.learning-uses-learning.rl",
+      "source": "models.rcmm.learning",
+      "predicate": "uses",
+      "target": "learning.rl",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.learning-uses-contracts.task.episode-dataset",
+      "source": "models.tem.learning",
+      "predicate": "uses",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/models/tem/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.learning-uses-contracts.task.episode-dataset",
+      "source": "models.tem-t.learning",
+      "predicate": "uses",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.learning-uses-contracts.task.problem-dataset",
+      "source": "models.hrm-act.learning",
+      "predicate": "uses",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/learning.md",
+          "locator": "Learning"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.representation.tem-sensory-filtering-type-mechanisms.representation",
+      "source": "mechanisms.representation.tem-sensory-filtering",
+      "predicate": "type",
+      "target": "mechanisms.representation",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/representation/tem-sensory-filtering.md",
+          "locator": "TEM sensory filtering and conjunction"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.state-estimation.gaussian-fusion-type-mechanisms.state-estimation",
+      "source": "mechanisms.state-estimation.gaussian-fusion",
+      "predicate": "type",
+      "target": "mechanisms.state-estimation",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/state-estimation/gaussian-fusion.md",
+          "locator": "Normalized Gaussian fusion"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.state-estimation.gated-categorical-filtering-type-mechanisms.state-estimation",
+      "source": "mechanisms.state-estimation.gated-categorical-filtering",
+      "predicate": "type",
+      "target": "mechanisms.state-estimation",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/state-estimation/gated-categorical-filtering.md",
+          "locator": "Gated categorical-state filtering"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.recurrence.tem-structural-propagation-type-mechanisms.recurrence",
+      "source": "mechanisms.recurrence.tem-structural-propagation",
+      "predicate": "type",
+      "target": "mechanisms.recurrence",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/recurrence/tem-structural-propagation.md",
+          "locator": "TEM structural propagation"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.recurrence.action-conditioned-recurrence-type-mechanisms.recurrence",
+      "source": "mechanisms.recurrence.action-conditioned-recurrence",
+      "predicate": "type",
+      "target": "mechanisms.recurrence",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/recurrence/action-conditioned-recurrence.md",
+          "locator": "Action-conditioned positional recurrence"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.recurrence.hierarchical-recurrence-type-mechanisms.recurrence",
+      "source": "mechanisms.recurrence.hierarchical-recurrence",
+      "predicate": "type",
+      "target": "mechanisms.recurrence",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/recurrence/hierarchical-recurrence.md",
+          "locator": "Coupled hierarchical recurrence"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.recurrence.gru-recurrence-type-mechanisms.recurrence",
+      "source": "mechanisms.recurrence.gru-recurrence",
+      "predicate": "type",
+      "target": "mechanisms.recurrence",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/recurrence/gru-recurrence.md",
+          "locator": "GRU recurrence"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.control.bounded-halting-type-mechanisms.control",
+      "source": "mechanisms.control.bounded-halting",
+      "predicate": "type",
+      "target": "mechanisms.control",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/control/bounded-halting.md",
+          "locator": "Bounded halt/continue control"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.control.reinforcement-control-type-mechanisms.control",
+      "source": "mechanisms.control.reinforcement-control",
+      "predicate": "type",
+      "target": "mechanisms.control",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/control/reinforcement-control.md",
+          "locator": "Reinforcement-based computation control"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.paired-bank-type-mechanisms.memory.experience-bank",
+      "source": "mechanisms.memory.experience-bank.paired-bank",
+      "predicate": "type",
+      "target": "mechanisms.memory.experience-bank",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/paired-bank.md",
+          "locator": "Paired experiential bank"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.bank-admission-has-input-mechanisms.memory.experience-bank.paired-bank",
+      "source": "mechanisms.memory.experience-bank.bank-admission",
+      "predicate": "hasInput",
+      "target": "mechanisms.memory.experience-bank.paired-bank",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/bank-admission.md",
+          "locator": "Experiential bank admission"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.bank-admission-has-output-mechanisms.memory.experience-bank.paired-bank",
+      "source": "mechanisms.memory.experience-bank.bank-admission",
+      "predicate": "hasOutput",
+      "target": "mechanisms.memory.experience-bank.paired-bank",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/bank-admission.md",
+          "locator": "Experiential bank admission"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.position-key-attention-has-input-mechanisms.memory.experience-bank.paired-bank",
+      "source": "mechanisms.memory.experience-bank.position-key-attention",
+      "predicate": "hasInput",
+      "target": "mechanisms.memory.experience-bank.paired-bank",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/position-key-attention.md",
+          "locator": "Position-key sensory attention"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.joint-cue-landmark-retrieval-has-input-mechanisms.memory.experience-bank.paired-bank",
+      "source": "mechanisms.memory.experience-bank.joint-cue-landmark-retrieval",
+      "predicate": "hasInput",
+      "target": "mechanisms.memory.experience-bank.paired-bank",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/joint-cue-landmark-retrieval.md",
+          "locator": "Joint-cue landmark retrieval and correction"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.experience-bank.paired-bank-is-part-of-models.rcmm.retained-state",
+      "source": "mechanisms.memory.experience-bank.paired-bank",
+      "predicate": "isPartOf",
+      "target": "models.rcmm.retained-state",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/experience-bank/paired-bank.md",
+          "locator": "Paired experiential bank"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-uses-mechanisms.traversal",
+      "source": "tasks.routebind",
+      "predicate": "uses",
+      "target": "mechanisms.traversal",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "tasks.prospect-uses-mechanisms.traversal",
+      "source": "tasks.prospect",
+      "predicate": "uses",
+      "target": "mechanisms.traversal",
+      "evidence": [
+        {
+          "source": "specs/tasks/prospect.md",
+          "locator": "Prospect"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-uses-mechanisms.traversal",
+      "source": "tasks.mazehard",
+      "predicate": "uses",
+      "target": "mechanisms.traversal",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "learning.supervised-sub-class-of-learning.procedure",
+      "source": "learning.supervised",
+      "predicate": "subClassOf",
+      "target": "learning.procedure",
+      "evidence": [
+        {
+          "source": "specs/learning/supervised.md",
+          "locator": "Supervised and predictive learning"
+        }
+      ]
+    },
+    {
+      "id": "learning.rl-sub-class-of-learning.procedure",
+      "source": "learning.rl",
+      "predicate": "subClassOf",
+      "target": "learning.procedure",
+      "evidence": [
+        {
+          "source": "specs/learning/rl.md",
+          "locator": "Reinforcement learning"
+        }
+      ]
+    },
+    {
+      "id": "learning.associative-sub-class-of-learning.procedure",
+      "source": "learning.associative",
+      "predicate": "subClassOf",
+      "target": "learning.procedure",
+      "evidence": [
+        {
+          "source": "specs/learning/associative.md",
+          "locator": "Associative learning"
+        }
+      ]
+    },
+    {
+      "id": "learning.credit.backpropagation-type-learning.credit",
+      "source": "learning.credit.backpropagation",
+      "predicate": "type",
+      "target": "learning.credit",
+      "evidence": [
+        {
+          "source": "specs/learning/credit/backpropagation.md",
+          "locator": "Backpropagation"
+        }
+      ]
+    },
+    {
+      "id": "learning.credit.alternatives-sub-class-of-learning.credit",
+      "source": "learning.credit.alternatives",
+      "predicate": "subClassOf",
+      "target": "learning.credit",
+      "evidence": [
+        {
+          "source": "specs/learning/credit/alternatives.md",
+          "locator": "Alternative credit assignment"
+        }
+      ]
+    },
+    {
+      "id": "learning.optimization.adam-type-learning.optimization",
+      "source": "learning.optimization.adam",
+      "predicate": "type",
+      "target": "learning.optimization",
+      "evidence": [
+        {
+          "source": "specs/learning/optimization/adam.md",
+          "locator": "Adam"
+        }
+      ]
+    },
+    {
+      "id": "learning.optimization.adam-atan2-type-learning.optimization",
+      "source": "learning.optimization.adam-atan2",
+      "predicate": "type",
+      "target": "learning.optimization",
+      "evidence": [
+        {
+          "source": "specs/learning/optimization/adam-atan2.md",
+          "locator": "Adam-atan2"
+        }
+      ]
+    },
+    {
+      "id": "learning.optimization.sparse-signsgd-type-learning.optimization",
+      "source": "learning.optimization.sparse-signsgd",
+      "predicate": "type",
+      "target": "learning.optimization",
+      "evidence": [
+        {
+          "source": "specs/learning/optimization/sparse-signsgd.md",
+          "locator": "Sparse SignSGD"
+        }
+      ]
+    },
+    {
+      "id": "execution.data.structured-has-input-contracts.task.problem-dataset",
+      "source": "execution.data.structured",
+      "predicate": "hasInput",
+      "target": "contracts.task.problem-dataset",
+      "evidence": [
+        {
+          "source": "specs/execution/data/structured.md",
+          "locator": "Structured consumption"
+        }
+      ]
+    },
+    {
+      "id": "execution.data.episodic-has-input-contracts.task.episode-dataset",
+      "source": "execution.data.episodic",
+      "predicate": "hasInput",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/execution/data/episodic.md",
+          "locator": "Episodic consumption"
+        }
+      ]
+    },
+    {
+      "id": "execution.data.structured-constrained-by-execution.data.partition-integrity",
+      "source": "execution.data.structured",
+      "predicate": "constrainedBy",
+      "target": "execution.data.partition-integrity",
+      "evidence": [
+        {
+          "source": "specs/execution/data/structured.md",
+          "locator": "Structured consumption"
+        }
+      ]
+    },
+    {
+      "id": "execution.data.episodic-constrained-by-execution.data.partition-integrity",
+      "source": "execution.data.episodic",
+      "predicate": "constrainedBy",
+      "target": "execution.data.partition-integrity",
+      "evidence": [
+        {
+          "source": "specs/execution/data/episodic.md",
+          "locator": "Episodic consumption"
+        }
+      ]
+    },
+    {
+      "id": "execution.data.interactive-constrained-by-execution.data.partition-integrity",
+      "source": "execution.data.interactive",
+      "predicate": "constrainedBy",
+      "target": "execution.data.partition-integrity",
+      "evidence": [
+        {
+          "source": "specs/execution/data/interactive.md",
+          "locator": "Interactive access"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model-uses-contracts.core.correspondence",
+      "source": "execution.task-model",
+      "predicate": "uses",
+      "target": "contracts.core.correspondence",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/foundations.md",
+          "locator": "Binding foundations"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory-type-execution.task-model",
+      "source": "execution.task-model.profiles.attractor-memory",
+      "predicate": "type",
+      "target": "execution.task-model",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/attractor-memory.md",
+          "locator": "Attractor-memory prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank-type-execution.task-model",
+      "source": "execution.task-model.profiles.paired-bank",
+      "predicate": "type",
+      "target": "execution.task-model",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/paired-bank.md",
+          "locator": "Paired-bank prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask-type-execution.task-model",
+      "source": "execution.task-model.profiles.grid-mask",
+      "predicate": "type",
+      "target": "execution.task-model",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/grid-mask.md",
+          "locator": "Grid-mask routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-type-execution.task-model",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "type",
+      "target": "execution.task-model",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory-constrained-by-tasks.arena",
+      "source": "execution.task-model.profiles.attractor-memory",
+      "predicate": "constrainedBy",
+      "target": "tasks.arena",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/attractor-memory.md",
+          "locator": "Attractor-memory prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory-constrained-by-models.tem",
+      "source": "execution.task-model.profiles.attractor-memory",
+      "predicate": "constrainedBy",
+      "target": "models.tem",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/attractor-memory.md",
+          "locator": "Attractor-memory prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank-constrained-by-tasks.arena",
+      "source": "execution.task-model.profiles.paired-bank",
+      "predicate": "constrainedBy",
+      "target": "tasks.arena",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/paired-bank.md",
+          "locator": "Paired-bank prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank-constrained-by-models.tem-t",
+      "source": "execution.task-model.profiles.paired-bank",
+      "predicate": "constrainedBy",
+      "target": "models.tem-t",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/paired-bank.md",
+          "locator": "Paired-bank prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask-constrained-by-tasks.mazehard",
+      "source": "execution.task-model.profiles.grid-mask",
+      "predicate": "constrainedBy",
+      "target": "tasks.mazehard",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/grid-mask.md",
+          "locator": "Grid-mask routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask-constrained-by-models.hrm-act",
+      "source": "execution.task-model.profiles.grid-mask",
+      "predicate": "constrainedBy",
+      "target": "models.hrm-act",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/grid-mask.md",
+          "locator": "Grid-mask routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-constrained-by-tasks.prospect",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "constrainedBy",
+      "target": "tasks.prospect",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-constrained-by-models.rcmm",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "constrainedBy",
+      "target": "models.rcmm",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-requires-contracts.task.acquisition-query",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "requires",
+      "target": "contracts.task.acquisition-query",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask-uses-execution.data.structured",
+      "source": "execution.task-model.profiles.grid-mask",
+      "predicate": "uses",
+      "target": "execution.data.structured",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/grid-mask.md",
+          "locator": "Grid-mask routing"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-type-experiments.composition",
+      "source": "experiments.associative-memory",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-type-experiments.composition",
+      "source": "experiments.attention-memory",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-type-experiments.composition",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-type-experiments.composition",
+      "source": "experiments.adaptive-computation",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.semantic-routing-type-experiments.composition",
+      "source": "experiments.semantic-routing",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/semantic-routing.md",
+          "locator": "Semantic routing"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-type-experiments.composition",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "type",
+      "target": "experiments.composition",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-uses-tasks.arena",
+      "source": "experiments.associative-memory",
+      "predicate": "uses",
+      "target": "tasks.arena",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-uses-models.tem",
+      "source": "experiments.associative-memory",
+      "predicate": "uses",
+      "target": "models.tem",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-uses-execution.task-model.profiles.attractor-memory",
+      "source": "experiments.associative-memory",
+      "predicate": "uses",
+      "target": "execution.task-model.profiles.attractor-memory",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-uses-models.tem.learning",
+      "source": "experiments.associative-memory",
+      "predicate": "uses",
+      "target": "models.tem.learning",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-uses-tasks.arena",
+      "source": "experiments.attention-memory",
+      "predicate": "uses",
+      "target": "tasks.arena",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-uses-models.tem-t",
+      "source": "experiments.attention-memory",
+      "predicate": "uses",
+      "target": "models.tem-t",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-uses-execution.task-model.profiles.paired-bank",
+      "source": "experiments.attention-memory",
+      "predicate": "uses",
+      "target": "execution.task-model.profiles.paired-bank",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-uses-models.tem-t.learning",
+      "source": "experiments.attention-memory",
+      "predicate": "uses",
+      "target": "models.tem-t.learning",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-uses-tasks.mazehard",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "uses",
+      "target": "tasks.mazehard",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-uses-models.hrm-act",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "uses",
+      "target": "models.hrm-act",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-uses-execution.task-model.profiles.grid-mask",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "uses",
+      "target": "execution.task-model.profiles.grid-mask",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-uses-models.hrm-act.learning",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "uses",
+      "target": "models.hrm-act.learning",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-uses-tasks.mazehard",
+      "source": "experiments.adaptive-computation",
+      "predicate": "uses",
+      "target": "tasks.mazehard",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-uses-models.hrm-rl",
+      "source": "experiments.adaptive-computation",
+      "predicate": "uses",
+      "target": "models.hrm-rl",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-uses-models.hrm-act",
+      "source": "experiments.adaptive-computation",
+      "predicate": "uses",
+      "target": "models.hrm-act",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-uses-models.hrm-rl.learning",
+      "source": "experiments.adaptive-computation",
+      "predicate": "uses",
+      "target": "models.hrm-rl.learning",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.semantic-routing-uses-tasks.routebind",
+      "source": "experiments.semantic-routing",
+      "predicate": "uses",
+      "target": "tasks.routebind",
+      "evidence": [
+        {
+          "source": "specs/experiments/semantic-routing.md",
+          "locator": "Semantic routing"
+        }
+      ]
+    },
+    {
+      "id": "experiments.semantic-routing-uses-models.hrm-rl",
+      "source": "experiments.semantic-routing",
+      "predicate": "uses",
+      "target": "models.hrm-rl",
+      "evidence": [
+        {
+          "source": "specs/experiments/semantic-routing.md",
+          "locator": "Semantic routing"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-uses-tasks.prospect",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "uses",
+      "target": "tasks.prospect",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-uses-models.rcmm",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "uses",
+      "target": "models.rcmm",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-uses-execution.task-model.profiles.acquisition-grounded",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "uses",
+      "target": "execution.task-model.profiles.acquisition-grounded",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-uses-models.rcmm.prefix-stop",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "uses",
+      "target": "models.rcmm.prefix-stop",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.composition-has-output-contracts.experiment-record",
+      "source": "experiments.composition",
+      "predicate": "hasOutput",
+      "target": "contracts.experiment-record",
+      "evidence": [
+        {
+          "source": "specs/experiments/composition.md",
+          "locator": "Experiment"
+        }
+      ]
+    },
+    {
+      "id": "experiments.composition-constrained-by-experiments.reproducibility",
+      "source": "experiments.composition",
+      "predicate": "constrainedBy",
+      "target": "experiments.reproducibility",
+      "evidence": [
+        {
+          "source": "specs/experiments/composition.md",
+          "locator": "Experiment"
+        }
+      ]
+    },
+    {
+      "id": "experiments.reproducibility-implemented-by-contracts.experiment-record",
+      "source": "experiments.reproducibility",
+      "predicate": "implementedBy",
+      "target": "contracts.experiment-record",
+      "evidence": [
+        {
+          "source": "specs/experiments/reproducibility.md",
+          "locator": "Scientific reproducibility"
+        }
+      ]
+    },
+    {
+      "id": "contracts.experiment-record-references-contracts.task.problem",
+      "source": "contracts.experiment-record",
+      "predicate": "references",
+      "target": "contracts.task.problem",
+      "evidence": [
+        {
+          "source": "specs/contracts/experiment-record.md",
+          "locator": "ExperimentalRecord"
+        }
+      ]
+    },
+    {
+      "id": "contracts.experiment-record-references-contracts.task.episode-dataset",
+      "source": "contracts.experiment-record",
+      "predicate": "references",
+      "target": "contracts.task.episode-dataset",
+      "evidence": [
+        {
+          "source": "specs/contracts/experiment-record.md",
+          "locator": "ExperimentalRecord"
+        }
+      ]
+    },
+    {
+      "id": "contracts.experiment-record-references-contracts.task.solution",
+      "source": "contracts.experiment-record",
+      "predicate": "references",
+      "target": "contracts.task.solution",
+      "evidence": [
+        {
+          "source": "specs/contracts/experiment-record.md",
+          "locator": "ExperimentalRecord"
+        }
+      ]
+    },
+    {
+      "id": "contracts.experiment-record-references-contracts.task.evaluation",
+      "source": "contracts.experiment-record",
+      "predicate": "references",
+      "target": "contracts.task.evaluation",
+      "evidence": [
+        {
+          "source": "specs/contracts/experiment-record.md",
+          "locator": "ExperimentalRecord"
+        }
+      ]
+    },
+    {
+      "id": "experiments.evaluation.methodology-uses-contracts.task.evaluation",
+      "source": "experiments.evaluation.methodology",
+      "predicate": "uses",
+      "target": "contracts.task.evaluation",
+      "evidence": [
+        {
+          "source": "specs/experiments/evaluation/methodology.md",
+          "locator": "Evaluation methodology"
+        }
+      ]
+    },
+    {
+      "id": "experiments.evaluation.aggregation-has-input-contracts.experiment-record",
+      "source": "experiments.evaluation.aggregation",
+      "predicate": "hasInput",
+      "target": "contracts.experiment-record",
+      "evidence": [
+        {
+          "source": "specs/experiments/evaluation/aggregation.md",
+          "locator": "Aggregate evaluation"
+        }
+      ]
+    },
+    {
+      "id": "experiments.evaluation.methodology-constrained-by-experiments.evaluation.generalization-exposure",
+      "source": "experiments.evaluation.methodology",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.generalization-exposure",
+      "evidence": [
+        {
+          "source": "specs/experiments/evaluation/methodology.md",
+          "locator": "Evaluation methodology"
+        }
+      ]
+    },
+    {
+      "id": "experiments.associative-memory-constrained-by-experiments.evaluation.reproduction-comparability",
+      "source": "experiments.associative-memory",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reproduction-comparability",
+      "evidence": [
+        {
+          "source": "specs/experiments/associative-memory.md",
+          "locator": "Associative memory reproduction"
+        }
+      ]
+    },
+    {
+      "id": "experiments.attention-memory-constrained-by-experiments.evaluation.reproduction-comparability",
+      "source": "experiments.attention-memory",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reproduction-comparability",
+      "evidence": [
+        {
+          "source": "specs/experiments/attention-memory.md",
+          "locator": "Attention-based memory generalization"
+        }
+      ]
+    },
+    {
+      "id": "experiments.hierarchical-reasoning-constrained-by-experiments.evaluation.reproduction-comparability",
+      "source": "experiments.hierarchical-reasoning",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reproduction-comparability",
+      "evidence": [
+        {
+          "source": "specs/experiments/hierarchical-reasoning.md",
+          "locator": "Hierarchical reasoning and iterative refinement"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-constrained-by-experiments.evaluation.prospect-compositional-exposure",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.prospect-compositional-exposure",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-constrained-by-experiments.evaluation.memory-dependence",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.memory-dependence",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "experiments.adaptive-computation-constrained-by-experiments.evaluation.reasoning-efficiency",
+      "source": "experiments.adaptive-computation",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reasoning-efficiency",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "experiments.prospective-reasoning-constrained-by-experiments.evaluation.reasoning-efficiency",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "constrainedBy",
+      "target": "experiments.evaluation.reasoning-efficiency",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "foundations.software-arch-constrained-by-foundations.science-arch",
+      "source": "foundations.software-arch",
+      "predicate": "constrainedBy",
+      "target": "foundations.science-arch",
+      "evidence": [
+        {
+          "source": "specs/foundations/software-arch.md",
+          "locator": "Software architecture"
+        }
+      ]
+    },
+    {
+      "id": "contracts.core.artifacts-uses-contracts.core.identity",
+      "source": "contracts.core.artifacts",
+      "predicate": "uses",
+      "target": "contracts.core.identity",
+      "evidence": [
+        {
+          "source": "specs/contracts/core/artifacts.md",
+          "locator": "Scientific artifacts"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.problem-references-contracts.task.reference",
+      "source": "contracts.task.problem",
+      "predicate": "references",
+      "target": "contracts.task.reference",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/problem.md",
+          "locator": "Problem"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.problem-dataset-uses-contracts.core.identity",
+      "source": "contracts.task.problem-dataset",
+      "predicate": "uses",
+      "target": "contracts.core.identity",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/problem-dataset.md",
+          "locator": "ProblemDataset"
+        }
+      ]
+    },
+    {
+      "id": "contracts.task.problem-uses-contracts.core.correspondence",
+      "source": "contracts.task.problem",
+      "predicate": "uses",
+      "target": "contracts.core.correspondence",
+      "evidence": [
+        {
+          "source": "specs/contracts/task/problem.md",
+          "locator": "Problem"
+        }
+      ]
+    },
+    {
+      "id": "tasks.mazehard-has-output-contracts.task.reference",
+      "source": "tasks.mazehard",
+      "predicate": "hasOutput",
+      "target": "contracts.task.reference",
+      "evidence": [
+        {
+          "source": "specs/tasks/mazehard.md",
+          "locator": "MazeHard"
+        }
+      ]
+    },
+    {
+      "id": "tasks.routebind-has-output-contracts.task.reference",
+      "source": "tasks.routebind",
+      "predicate": "hasOutput",
+      "target": "contracts.task.reference",
+      "evidence": [
+        {
+          "source": "specs/tasks/routebind.md",
+          "locator": "RouteBind"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-is-defined-by-models.tem.formulation",
+      "source": "models.tem",
+      "predicate": "isDefinedBy",
+      "target": "models.tem.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/tem/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t-is-defined-by-models.tem-t.formulation",
+      "source": "models.tem-t",
+      "predicate": "isDefinedBy",
+      "target": "models.tem-t.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act-is-defined-by-models.hrm-act.formulation",
+      "source": "models.hrm-act",
+      "predicate": "isDefinedBy",
+      "target": "models.hrm-act.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl-is-defined-by-models.hrm-rl.formulation",
+      "source": "models.hrm-rl",
+      "predicate": "isDefinedBy",
+      "target": "models.hrm-rl.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm-is-defined-by-models.rcmm.formulation",
+      "source": "models.rcmm",
+      "predicate": "isDefinedBy",
+      "target": "models.rcmm.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.architecture-uses-models.tem.state-lifecycle",
+      "source": "models.tem.architecture",
+      "predicate": "uses",
+      "target": "models.tem.state-lifecycle",
+      "evidence": [
+        {
+          "source": "specs/models/tem/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.architecture-uses-models.hrm-act.state-lifecycle",
+      "source": "models.hrm-act.architecture",
+      "predicate": "uses",
+      "target": "models.hrm-act.state-lifecycle",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/architecture.md",
+          "locator": "Computational architecture"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl.formulation-was-influenced-by-models.hrm-act.formulation",
+      "source": "models.hrm-rl.formulation",
+      "predicate": "wasInfluencedBy",
+      "target": "models.hrm-act.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/formulation.md",
+          "locator": "Scientific formulation"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.reasoning-uses-mechanisms.recurrence.gru-recurrence",
+      "source": "models.rcmm.reasoning",
+      "predicate": "uses",
+      "target": "mechanisms.recurrence.gru-recurrence",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.reasoning-has-output-contracts.task.solution",
+      "source": "models.rcmm.reasoning",
+      "predicate": "hasOutput",
+      "target": "contracts.task.solution",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "models.tem.configuration-references-models.tem.formulation",
+      "source": "models.tem.configuration",
+      "predicate": "references",
+      "target": "models.tem.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/tem/configuration.md",
+          "locator": "Configuration"
+        }
+      ]
+    },
+    {
+      "id": "models.tem-t.configuration-constrained-by-models.tem-t.formulation",
+      "source": "models.tem-t.configuration",
+      "predicate": "constrainedBy",
+      "target": "models.tem-t.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/tem-t/configuration.md",
+          "locator": "Configuration"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-act.configuration-constrained-by-models.hrm-act.formulation",
+      "source": "models.hrm-act.configuration",
+      "predicate": "constrainedBy",
+      "target": "models.hrm-act.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-act/configuration.md",
+          "locator": "Configuration"
+        }
+      ]
+    },
+    {
+      "id": "models.hrm-rl.configuration-references-models.hrm-rl.formulation",
+      "source": "models.hrm-rl.configuration",
+      "predicate": "references",
+      "target": "models.hrm-rl.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/hrm-rl/configuration.md",
+          "locator": "Configuration"
+        }
+      ]
+    },
+    {
+      "id": "models.rcmm.configuration-constrained-by-models.rcmm.formulation",
+      "source": "models.rcmm.configuration",
+      "predicate": "constrainedBy",
+      "target": "models.rcmm.formulation",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/configuration.md",
+          "locator": "Configuration"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.associative-sub-class-of-mechanisms.memory",
+      "source": "mechanisms.memory.associative",
+      "predicate": "subClassOf",
+      "target": "mechanisms.memory",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/associative/attractor-retrieval.md",
+          "locator": "Scheduled attractor retrieval"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.associative.attractor-retrieval-type-mechanisms.memory.associative",
+      "source": "mechanisms.memory.associative.attractor-retrieval",
+      "predicate": "type",
+      "target": "mechanisms.memory.associative",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/associative/attractor-retrieval.md",
+          "locator": "Scheduled attractor retrieval"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.memory.associative.oriented-update-type-mechanisms.memory.associative",
+      "source": "mechanisms.memory.associative.oriented-update",
+      "predicate": "type",
+      "target": "mechanisms.memory.associative",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/memory/associative/oriented-update.md",
+          "locator": "Oriented associative update"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory-uses-execution.data.episodic",
+      "source": "execution.task-model.profiles.attractor-memory",
+      "predicate": "uses",
+      "target": "execution.data.episodic",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/attractor-memory.md",
+          "locator": "Attractor-memory prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank-uses-execution.data.episodic",
+      "source": "execution.task-model.profiles.paired-bank",
+      "predicate": "uses",
+      "target": "execution.data.episodic",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/paired-bank.md",
+          "locator": "Paired-bank prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-uses-execution.data.episodic",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "uses",
+      "target": "execution.data.episodic",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.attractor-memory-validated-by-foundations.verification",
+      "source": "execution.task-model.profiles.attractor-memory",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/attractor-memory.md",
+          "locator": "Attractor-memory prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.paired-bank-validated-by-foundations.verification",
+      "source": "execution.task-model.profiles.paired-bank",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/paired-bank.md",
+          "locator": "Paired-bank prediction"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.grid-mask-validated-by-foundations.verification",
+      "source": "execution.task-model.profiles.grid-mask",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/grid-mask.md",
+          "locator": "Grid-mask routing"
+        }
+      ]
+    },
+    {
+      "id": "execution.task-model.profiles.acquisition-grounded-validated-by-foundations.verification",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    },
+    {
+      "id": "experiments.evaluation.aggregation-is-part-of-experiments.evaluation",
+      "source": "experiments.evaluation.aggregation",
+      "predicate": "isPartOf",
+      "target": "experiments.evaluation",
+      "evidence": [
+        {
+          "source": "specs/experiments/evaluation/aggregation.md",
+          "locator": "Aggregate evaluation"
+        }
+      ]
+    },
+    {
+      "id": "experiments.reproducibility-validated-by-foundations.verification",
+      "source": "experiments.reproducibility",
+      "predicate": "validatedBy",
+      "target": "foundations.verification",
+      "evidence": [
+        {
+          "source": "specs/experiments/reproducibility.md",
+          "locator": "Scientific reproducibility"
+        }
+      ]
+    },
+    {
+      "id": "mechanisms.control.reinforcement-control-validated-by-experiments.adaptive-computation",
+      "source": "mechanisms.control.reinforcement-control",
+      "predicate": "validatedBy",
+      "target": "experiments.adaptive-computation",
+      "evidence": [
+        {
+          "source": "specs/mechanisms/control/reinforcement-control.md",
+          "locator": "Reinforcement-based computation control"
+        }
+      ]
+    },
+    {
+      "id": "rcmm-reasoning-requires-candidate-decoding",
+      "source": "models.rcmm.reasoning",
+      "predicate": "requires",
+      "target": "models.rcmm.candidate-decoder",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/reasoning.md",
+          "locator": "Prospective reasoning"
+        }
+      ]
+    },
+    {
+      "id": "rcmm-control-constrained-by-segment-budget",
+      "source": "models.rcmm.control",
+      "predicate": "constrainedBy",
+      "target": "models.rcmm.segment-budget",
+      "evidence": [
+        {
+          "source": "specs/models/rcmm/control.md",
+          "locator": "Cognitive control"
+        }
+      ]
+    },
+    {
+      "id": "integrated-prospect-rcmm-requires-controller-qualification",
+      "source": "experiments.prospective-reasoning",
+      "predicate": "requires",
+      "target": "experiments.evaluation.controller-qualification",
+      "evidence": [
+        {
+          "source": "specs/experiments/prospective-reasoning.md",
+          "locator": "Prospective route reasoning"
+        }
+      ]
+    },
+    {
+      "id": "controller-qualification-assessed-by-adaptive-computation",
+      "source": "experiments.evaluation.controller-qualification",
+      "predicate": "validatedBy",
+      "target": "experiments.adaptive-computation",
+      "evidence": [
+        {
+          "source": "specs/experiments/adaptive-computation.md",
+          "locator": "Adaptive computation and reasoning effort"
+        }
+      ]
+    },
+    {
+      "id": "prospect-rcmm-binding-requires-candidate-decoding",
+      "source": "execution.task-model.profiles.acquisition-grounded",
+      "predicate": "requires",
+      "target": "models.rcmm.candidate-decoder",
+      "evidence": [
+        {
+          "source": "specs/execution/task-model/profiles/acquisition-grounded.md",
+          "locator": "Acquisition-grounded routing"
+        }
+      ]
+    }
+  ]
+}

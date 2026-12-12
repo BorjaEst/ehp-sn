@@ -1,0 +1,184 @@
+site_name: EHP
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - extrafiles:
+      files:
+        - src: specs/**/*.md
+          dest: specs/
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Project and architecture:
+      - EHP: specs/foundations/ehp.md
+      - Scientific architecture: specs/foundations/science-arch.md
+      - Software architecture: specs/foundations/software-arch.md
+      - Configuration architecture: specs/foundations/config.md
+      - Technology adoption: specs/foundations/tech.md
+      - Specification governance: specs/foundations/governance.md
+      - Engineering verification: specs/foundations/verification.md
+  - Scientific information contracts:
+      - Information foundations:
+          - Scientific artifacts: specs/contracts/core/artifacts.md
+          - Scientific identity: specs/contracts/core/identity.md
+          - Cross-resource correspondence: specs/contracts/core/correspondence.md
+          - Contract conformance: specs/contracts/core/conformance.md
+      - Scientific resources:
+          - Position domain: specs/contracts/resources/position-domain.md
+          - Spatial topology: specs/contracts/resources/topology.md
+          - Observation vocabulary: specs/contracts/resources/obs-vocab.md
+          - Categorical observation field: specs/contracts/resources/obs-field.md
+          - Directed semantic graph: specs/contracts/resources/semantic-graph.md
+      - Task information:
+          - Episodic experience dataset: specs/contracts/task/episode-dataset.md
+          - Problem: specs/contracts/task/problem.md
+          - Problem dataset: specs/contracts/task/problem-dataset.md
+          - Solution: specs/contracts/task/solution.md
+          - Reference: specs/contracts/task/reference.md
+          - Evaluation specification: specs/contracts/task/evaluation.md
+          - Acquisition–query correspondence: specs/contracts/task/acquisition-query.md
+      - Experimental record: specs/contracts/experiment-record.md
+  - Substrates:
+      - Substrate: specs/substrates/contract.md
+      - DagFlow: specs/substrates/dagflow.md
+      - Dungeon: specs/substrates/dungeon.md
+      - ObsField: specs/substrates/obsfield.md
+      - FlatWorld: specs/substrates/flatworld.md
+  - Tasks:
+      - Task: specs/tasks/contract.md
+      - Routing formulations: specs/tasks/routing.md
+      - Arena: specs/tasks/arena.md
+      - RouteBind: specs/tasks/routebind.md
+      - Prospect: specs/tasks/prospect.md
+      - MazeHard: specs/tasks/mazehard.md
+  - Scientific models:
+      - Contract: specs/models/contract.md
+      - TEM:
+          - Formulation: specs/models/tem/formulation.md
+          - Architecture: specs/models/tem/architecture.md
+          - State and lifecycle: specs/models/tem/state-lifecycle.md
+          - Learning: specs/models/tem/learning.md
+          - Configuration: specs/models/tem/configuration.md
+          - Verification: specs/models/tem/verification.md
+      - TEM-t:
+          - Formulation: specs/models/tem-t/formulation.md
+          - Architecture: specs/models/tem-t/architecture.md
+          - State and lifecycle: specs/models/tem-t/state-lifecycle.md
+          - Learning: specs/models/tem-t/learning.md
+          - Configuration: specs/models/tem-t/configuration.md
+          - Verification: specs/models/tem-t/verification.md
+      - HRM-ACT:
+          - Formulation: specs/models/hrm-act/formulation.md
+          - Architecture: specs/models/hrm-act/architecture.md
+          - State and lifecycle: specs/models/hrm-act/state-lifecycle.md
+          - Learning: specs/models/hrm-act/learning.md
+          - Configuration: specs/models/hrm-act/configuration.md
+          - Verification: specs/models/hrm-act/verification.md
+      - HRM-RL:
+          - Formulation: specs/models/hrm-rl/formulation.md
+          - Architecture: specs/models/hrm-rl/architecture.md
+          - State and lifecycle: specs/models/hrm-rl/state-lifecycle.md
+          - Learning: specs/models/hrm-rl/learning.md
+          - Configuration: specs/models/hrm-rl/configuration.md
+          - Verification: specs/models/hrm-rl/verification.md
+      - RCMM:
+          - Formulation: specs/models/rcmm/formulation.md
+          - Architecture: specs/models/rcmm/architecture.md
+          - Environmental acquisition: specs/models/rcmm/acquisition.md
+          - Prospective reasoning: specs/models/rcmm/reasoning.md
+          - Cognitive control: specs/models/rcmm/control.md
+          - State and lifecycle: specs/models/rcmm/retained-state.md
+          - Learning: specs/models/rcmm/learning.md
+          - Configuration: specs/models/rcmm/configuration.md
+          - Verification: specs/models/rcmm/verification.md
+          - Extended integration: specs/models/rcmm/extended-integration.md
+          - Prefix/STOP baseline: specs/models/rcmm/prefix-stop.md
+  - Computational mechanisms:
+      - Contract: specs/mechanisms/contract.md
+      - Classification: specs/mechanisms/classification.md
+      - Representation:
+          - Representation operations: specs/mechanisms/representation/transformations.md
+          - TEM sensory filtering: specs/mechanisms/representation/tem-sensory-filtering.md
+      - State estimation:
+          - Gaussian fusion: specs/mechanisms/state-estimation/gaussian-fusion.md
+          - Gated categorical-state filtering: specs/mechanisms/state-estimation/gated-categorical-filtering.md
+      - Recurrent computation:
+          - TEM structural propagation: specs/mechanisms/recurrence/tem-structural-propagation.md
+          - Action-conditioned recurrence: specs/mechanisms/recurrence/action-conditioned-recurrence.md
+          - Hierarchical recurrence: specs/mechanisms/recurrence/hierarchical-recurrence.md
+          - GRU recurrence: specs/mechanisms/recurrence/gru-recurrence.md
+      - Memory:
+          - Memory foundations: specs/mechanisms/memory/foundations.md
+          - Associative memory:
+              - Scheduled attractor retrieval: specs/mechanisms/memory/associative/attractor-retrieval.md
+              - Oriented associative update: specs/mechanisms/memory/associative/oriented-update.md
+          - Experiential memory bank:
+              - Paired experiential bank: specs/mechanisms/memory/experience-bank/paired-bank.md
+              - Bank admission: specs/mechanisms/memory/experience-bank/bank-admission.md
+              - Position-key attention: specs/mechanisms/memory/experience-bank/position-key-attention.md
+              - Joint-cue landmark retrieval: specs/mechanisms/memory/experience-bank/joint-cue-landmark-retrieval.md
+      - Computation control:
+          - Control foundations: specs/mechanisms/control/foundations.md
+          - Bounded halt/continue control: specs/mechanisms/control/bounded-halting.md
+          - Reinforcement-based control: specs/mechanisms/control/reinforcement-control.md
+      - Spatial traversal: specs/mechanisms/traversal.md
+  - Learning:
+      - Procedure: specs/learning/procedure.md
+      - Supervised and predictive learning: specs/learning/supervised.md
+      - Reinforcement learning: specs/learning/rl.md
+      - Associative learning: specs/learning/associative.md
+      - Credit assignment:
+          - Foundations: specs/learning/credit/foundations.md
+          - Backpropagation: specs/learning/credit/backpropagation.md
+          - Alternative credit assignment: specs/learning/credit/alternatives.md
+      - Parameter optimization:
+          - Foundations: specs/learning/optimization/foundations.md
+          - Adam: specs/learning/optimization/adam.md
+          - Adam-atan2: specs/learning/optimization/adam-atan2.md
+          - Sparse SignSGD: specs/learning/optimization/sparse-signsgd.md
+      - Execution: specs/learning/execution.md
+  - Data consumption and task–model bindings:
+      - Data consumption:
+          - Consumption foundations: specs/execution/data/foundations.md
+          - Structured consumption: specs/execution/data/structured.md
+          - Episodic consumption: specs/execution/data/episodic.md
+          - Interactive access: specs/execution/data/interactive.md
+          - Partition integrity: specs/execution/data/partition-integrity.md
+      - Task–model binding:
+          - Binding foundations: specs/execution/task-model/foundations.md
+          - Binding profiles:
+              - Attractor-memory prediction: specs/execution/task-model/profiles/attractor-memory.md
+              - Paired-bank prediction: specs/execution/task-model/profiles/paired-bank.md
+              - Grid-mask routing: specs/execution/task-model/profiles/grid-mask.md
+              - Acquisition-grounded routing: specs/execution/task-model/profiles/acquisition-grounded.md
+  - Scientific investigations:
+      - Experiment: specs/experiments/composition.md
+      - Evaluation:
+          - Methodology: specs/experiments/evaluation/methodology.md
+          - Reproduction and comparability: specs/experiments/evaluation/reproduction-comparability.md
+          - Aggregation: specs/experiments/evaluation/aggregation.md
+          - Generalization and exposure: specs/experiments/evaluation/generalization-exposure.md
+          - Prospect compositional exposure: specs/experiments/evaluation/prospect-compositional-exposure.md
+          - Memory-dependence controls: specs/experiments/evaluation/memory-dependence.md
+          - Reasoning efficiency and qualification: specs/experiments/evaluation/reasoning-efficiency.md
+      - Reproducibility: specs/experiments/reproducibility.md
+      - Associative memory reproduction: specs/experiments/associative-memory.md
+      - Attention-based memory generalization: specs/experiments/attention-memory.md
+      - Hierarchical reasoning: specs/experiments/hierarchical-reasoning.md
+      - Adaptive computation: specs/experiments/adaptive-computation.md
+      - Semantic routing: specs/experiments/semantic-routing.md
+      - Prospective reasoning: specs/experiments/prospective-reasoning.md

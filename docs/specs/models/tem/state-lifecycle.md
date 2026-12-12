@@ -1,0 +1,54 @@
+# State and lifecycle
+
+**Specification ID:** `models.tem.state-lifecycle`  
+**Depth:** D2 logical and scientific definition.
+
+This document identifies TEM's state categories and their initialization, continuation, reset and retention semantics. The meaning of the generic operations (initialize/reset, read, write, detach, snapshot/restore, freeze, exchange, optimize) is owned by the [scientific architecture](../../foundations/science-arch.md#controlled-memory-interventions) and is not restated here. The defining computation is in [TEM scientific formulation](formulation.md); mechanism-level state is owned by the [mechanism documents](../../mechanisms/contract.md).
+
+## Model state
+
+TEM distinguishes the following categories by meaning, ownership, initialization, persistence and reset. Categories may share tensors; the label _state_ establishes no correspondence between them.
+
+| Category                         | Content and ownership                                                                                                                                                                                   | Initialization                                                                    | Retention and reset                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Learned parameters               | Transitions, uncertainty networks, readouts, inference networks, filtering/gating coefficients, learned prior, shared decoder, correction networks ($\theta,\phi$). Model-owned; not optimizer moments. | Prior and network initializers are configuration; reset reuses the learned prior. | Persist across environments; change only during authorized training ([TEM learning](learning.md)).                       |
+| Environmental memories           | Generative $M$ and, when enabled, sensory-inference $M^x$.                                                                                                                                              | Cleared at a new environment.                                                     | Carry within an environment; written by assimilation; consolidated at the declared boundary.                             |
+| Filtered sensory history         | Per-stream $b_t^f$.                                                                                                                                                                                     | Zero at a new environment, then assimilated from $O_0$.                           | Carry within an environment; cleared on new environment.                                                                 |
+| Structural and conjunctive carry | Per-stream $g_t^f$, $p_t^f$.                                                                                                                                                                            | Learned prior before $O_0$ assimilation; no invented movement.                    | Carry within an environment; detached at truncation, not reset.                                                          |
+| Optimizer moments and counters   | First/second moments, update counter $u$.                                                                                                                                                               | Owned by the [learning procedure](../../learning/procedure.md).                   | Advance only on a committed optimizer application; an optimizer is not environmental memory merely because both persist. |
+| Training masks                   | Learner/evaluator permissions.                                                                                                                                                                          | Supplied by the learning procedure.                                               | Permissions, not model inputs or scientific state.                                                                       |
+| Gradient history                 | Preceding-window derivative chain.                                                                                                                                                                      | Established by the current forward pass.                                          | Detached at the declared truncated-BPTT boundary while forward values are preserved.                                     |
+
+## State initialization
+
+At a new environment TEM initializes the learned structural prior, clears both environmental memories and the filtered sensory history, and then assimilates the initial observation. It retains trained parameters. The initial observation is not a transition destination: no fabricated arrival movement is propagated and no next-observation prediction is scored at initialization. Code zeroed carry buffers are initialization placeholders, not evidence of a zero learned prior. Initial-observation handling composes explicitly with the sensory-filtering mechanism and the model's prior rather than being inferred by the mechanism ([MC-02](../../mechanisms/representation/tem-sensory-filtering.md)).
+
+The reference TF1 batch preparation is reported by inspection to use destination observations and the first-observation prior without propagating the associated first movement; EHP explicitly assimilates $O_0$ before $A_0$. That is a disclosed binding adaptation, not exact source trajectory alignment ([TEM architecture](architecture.md), [TEM verification](verification.md)).
+
+## Temporal computation protocol
+
+Environmental progression uses arrival index $t$: the transition $S_{t-1}\xrightarrow{A_{t-1}}S_t$ makes $O_t$ available, and the arrival action is $A_{t-1}$. Attractor iteration is internal computation at fixed environmental time: an attractor read iterates only its transient states and preserves the source memory. The model therefore has two distinct internal progressions — attractor iteration within a read and the environmental arrival index — plus the learning procedure's optimizer index $u$, which advances only on a committed authorized update. These are not interchangeable.
+
+Prediction precedes evidence: the path-integrated structural state predicts $O_{t+1}$ before $O_{t+1}$ is exposed, and the corrected reconstruction and its memory write happen only afterwards. This ordering is a permission boundary, not merely an execution order; the learning procedure's three sensory paths are distinguished accordingly ([TEM learning](learning.md)).
+
+The TF1 reference additionally maintains a source window index that advances for every processed window, including non-training save/link-inference windows, whereas Adam's update count advances only on optimizer applications. Both counters and their declared correspondence are preserved on continuation; re-indexing the schedule by committed updates alone changes conditions when non-training windows occur. Whether an exact optimizer update corresponds to the reference epsilon convention is a fidelity matter for [TEM verification](verification.md), not a state-lifecycle choice.
+
+## Associative memory lifecycle
+
+Retrieval reads memory before the current write. Each assimilation forms the declared oriented associative factors and applies the reference forgetting, mask and clipping schedule. Within a truncated window the fast-memory factor bank accumulates the same oriented outer products; consolidation into the carried matrix incorporates forgetting powers and clipping at the truncation boundary. Because clipping is nonlinear, moving it to every environmental step is not automatically equivalent.
+
+The effective retention $\lambda_t$ and remembering $\eta_t$ are model inputs to the [oriented associative update](../../mechanisms/memory/associative/oriented-update.md); TEM selects whether they are constant or ramped and declares the counter that advances them. A preservation phase — for example, retaining acquired knowledge across an independent, read-only query under the [Prospect](../../tasks/prospect.md) regime — must disable both acquisition and forgetting, including any content-changing boundary clipping. Zeroing only $\eta$ is insufficient, because $\lambda M$ remains a write.
+
+Truncation is not erasure: it preserves forward values and ends the preceding gradient history. A new independent environment clears the environmental memories, whereas learned parameters persist. No capacity, eviction or decay is introduced beyond the selected forgetting law.
+
+## State retention and reset
+
+Same-environment continuation carries the inference state, environmental memories and filtered sensory history. A truncation boundary is not an environmental reset, and an environment reset is not a parameter reset. Learned parameters persist across environments and change only during authorized training.
+
+Restoring retained memory requires compatible representation meaning and compatible interpreting parameters, environment identity and observation vocabulary; equal dimensions alone do not establish compatibility ([memory compatibility](../../mechanisms/contract.md)). A knowledge snapshot is not automatically a complete training checkpoint, and continuation claims require the consistent-cut conditions of the [reproducibility and execution records](../../experiments/reproducibility.md). Unsupported reset, exchange or intervention requests remain unsupported and shall not be silently approximated.
+
+## Gradient history
+
+Within a truncated window, gradients flow through recurrent inference, attractor computations and the within-window memory writes into learned parameters. Fast-memory entries are forward state, not independent optimizer parameters. Nonoverlapping truncated-BPTT windows carry the actual structural, sensory and memory values but detach their gradients at the boundary. Boundary clipping and forgetting are part of the selected formulation and are not replaced by stepwise operations for gradient convenience.
+
+Gradient detachment is not a reset: it preserves forward values and permissions. Training masks restrict which time positions and lanes contribute to the objective; they do not become model inputs or state. The exact window length, reduction and clipping policy are owned by the reference profile and the [learning procedure](../../learning/procedure.md).

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" role="img" aria-labelledby="title desc">
+  <title id="title">One specification collection, two complementary navigation structures</title>
+  <desc id="desc">Floorplan provides a non-linear graph of semantic relationships, while MkDocs provides an ordered hierarchy for human reading. Both point to the same collection of authoritative specification documents.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#526579"/></marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="488" rx="16" fill="#ffffff" stroke="#d7dee6" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#25364a">
+    <text x="450" y="38" font-size="20" font-weight="700" text-anchor="middle">Complementary specification views</text>
+    <rect x="35" y="60" width="395" height="230" rx="12" fill="#f2f6fb" stroke="#9badc1" stroke-width="1.5"/>
+    <rect x="470" y="60" width="395" height="230" rx="12" fill="#f2f6fb" stroke="#9badc1" stroke-width="1.5"/>
+    <text x="232.5" y="94" font-size="24" font-weight="700" text-anchor="middle">Floorplan</text>
+    <text x="667.5" y="94" font-size="24" font-weight="700" text-anchor="middle">MkDocs</text>
+    <g stroke="#72869d" stroke-width="2.5" fill="none">
+      <path d="M230 132 L135 169 L186 224 L285 223 L330 169 L230 132 L285 223 M135 169 L330 169 M186 224 L230 132"/>
+    </g>
+    <g fill="#526d88" stroke="#fff" stroke-width="2.5">
+      <circle cx="230" cy="132" r="11"/><circle cx="135" cy="169" r="11"/><circle cx="330" cy="169" r="11"/><circle cx="186" cy="224" r="11"/><circle cx="285" cy="223" r="11"/>
+    </g>
+    <g stroke="#9badc1" stroke-width="2" fill="none"><path d="M560 132 V224 M560 132 H582 M560 178 H582 M560 224 H582 M596 132 V154 H610 M596 178 V200 H610 M596 224 V246 H610"/></g>
+    <g fill="#526d88"><rect x="582" y="126" width="156" height="12" rx="4"/><rect x="610" y="149" width="105" height="9" rx="3" opacity=".55"/><rect x="582" y="172" width="126" height="12" rx="4"/><rect x="610" y="195" width="130" height="9" rx="3" opacity=".55"/><rect x="582" y="218" width="162" height="12" rx="4"/><rect x="610" y="241" width="112" height="9" rx="3" opacity=".55"/></g>
+    <text x="232.5" y="270" font-size="16" text-anchor="middle">Semantic relationships</text>
+    <text x="667.5" y="270" font-size="16" text-anchor="middle">Human reading organization</text>
+    <g fill="none" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"><path d="M232.5 290 V321 H355 V351"/><path d="M667.5 290 V321 H545 V351"/></g>
+    <rect x="135" y="355" width="630" height="110" rx="12" fill="#e9f0f7" stroke="#9badc1" stroke-width="1.5"/>
+    <text x="450" y="384" text-anchor="middle" font-size="20" font-weight="700">Authoritative specifications</text>
+    <g stroke="#526d88" stroke-width="1.6" fill="#fff">
+      <path d="M305 400 h24 l8 8 v36 h-32 z M329 400 v8 h8"/><path d="M357 400 h24 l8 8 v36 h-32 z M381 400 v8 h8"/><path d="M409 400 h24 l8 8 v36 h-32 z M433 400 v8 h8"/><path d="M461 400 h24 l8 8 v36 h-32 z M485 400 v8 h8"/><path d="M513 400 h24 l8 8 v36 h-32 z M537 400 v8 h8"/><path d="M565 400 h24 l8 8 v36 h-32 z M589 400 v8 h8"/>
+      <path d="M312 418 h18 M312 425 h18 M312 432 h12 M364 418 h18 M364 425 h18 M364 432 h12 M416 418 h18 M416 425 h18 M416 432 h12 M468 418 h18 M468 425 h18 M468 432 h12 M520 418 h18 M520 425 h18 M520 432 h12 M572 418 h18 M572 425 h18 M572 432 h12" fill="none" stroke="#9badc1"/>
+    </g>
+  </g>
+</svg>
