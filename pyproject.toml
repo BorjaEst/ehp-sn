@@ -1,1 +1,43 @@
+[build-system]
+    requires      = ["setuptools>=69"]
+    build-backend = "setuptools.build_meta"
 
+[project]
+    name            = "ehp-workspace"
+    version         = "0.0.0"
+    description     = "EHP conceptual workspace. Scientific packages live under packages/."
+    requires-python = ">=3.12"
+    dependencies    = []
+
+[tool.ruff]
+    line-length    = 100
+    target-version = "py312"
+    src            = ["packages/ehp-sn/src", "packages/ehp-research/src", "tests"]
+    exclude        = [".agents", ".venv", "temp"]
+
+[tool.ruff.lint]
+    select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+    ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+    known-first-party = ["ehp_sn", "ehp_research"]
+
+[tool.pyright]
+    include              = ["packages/ehp-sn/src", "packages/ehp-research/src"]
+    pythonVersion        = "3.12"
+    typeCheckingMode     = "basic"
+    reportMissingImports = "warning"
+
+[tool.pytest.ini_options]
+    testpaths      = ["tests"]
+    pythonpath     = ["packages/ehp-sn/src", "packages/ehp-research/src"]
+    addopts        = "-ra"
+    filterwarnings = ["error::UserWarning"]
+
+[tool.coverage.run]
+    source = ["ehp_sn", "ehp_research"]
+    branch = true
+
+[tool.coverage.report]
+    show_missing = true
+    skip_covered = true
