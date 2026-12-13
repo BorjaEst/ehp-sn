@@ -22,6 +22,18 @@ A profile is explicitly selected as either the reference composition or a bounde
 
 The prefix length $\lceil d_p/d\rceil$ and internal extent are derived, not independently adjustable. For the reference composition the prefix length is 1 and the internal extent 901; batch size is execution-supplied. The source admits other nonnegative puzzle dimensions, but the EHP boundary excludes arbitrary multi-token prefixes and puzzle-specific conditioning.
 
+**MCFG-03 decision families (Proposed; acceptance pending).** The following inventory records the composed-model decisions without closing them:
+
+| Decision                                                  | Recorded content                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a — Model, core and control profiles                      | Explicit reference or bounded configurable selection with compatible MC-10 and MC-11 settings; no implicit mechanism defaults.                                                                                                                                      |
+| b/d — Reference and derived composition                   | Reference core values, shared prefix, $M_{\max}$, exploration and Stablemax; the MazeHard binding supplies 900 tokens, vocabulary 6 and the blank identifier. Derived head width, intermediate width, prefix length and internal extent are computed, not selected. |
+| c — Vocabulary, problem length, prefix and identifiers    | Identified nonempty finite categorical domain and positive problem length; shared single-token prefix or qualified prefix-free model; one blank identifier with no individual-maze conditioning.                                                                    |
+| e — Initialization and heads                              | Fixed reference-compatible initialization laws and head structures; no additional architectural alternatives.                                                                                                                                                       |
+| f/g — Supervised objective, gradient policy and precision | Stablemax or softmax selection with fixed half-weighted control losses; final low/high pair gradients and detached carry; explicit precision and execution conditions distinguished from the BF16 reference pathway.                                                |
+
+Author disposition and consolidated compatibility assessment remain pending.
+
 ## Hierarchical architecture parameters
 
 | Setting                   | Reference value                    | Derived quantity                            |

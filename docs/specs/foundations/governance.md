@@ -59,6 +59,8 @@ Authority, decision maturity, specification acceptance, implementation completio
 
 For each material decision, its owner records **basis** (governing constraint, scientific evidence or explicit project decision), **rationale** (appropriateness), **maturity** and governing conditions. Scientific justification need not imply a unique choice, and author-established choices are distinguished from external constraints.
 
+Resolved logical derivations do not remain Provisional merely because document acceptance or implementation is pending. Actual provisional scientific extensions retain their scoped labels; concrete representation choices are detailed-design work, not permission to invent missing science. A discovered contradiction with the functional definition blocks the affected design and requires explicit disposition rather than rewriting task science.
+
 ## Requirement and definition ownership
 
 Each requirement and authoritative definition has one owning location. Other documents summarize or refer to it without introducing a competing rule. Stable `REQ-....` identifiers are used where independent cross-document or cross-implementation verification is justified. Requirement-to-basis and verification-intention maps are distinct from evidence that a check has passed ([engineering verification](verification.md)).

@@ -1,122 +1,184 @@
 # Configuration architecture
 
-**Specification ID:** `foundations.config`  
-**Depth:** D2 logical and scientific definition.
+**Specification ID:** `foundations.config`
 
-Configuration selects and parameterizes scientific capabilities without changing their meaning. This document defines configuration ownership, the logical information model, resolution, configurable composition and the component configuration contract. Concrete TOML keys, language types and validation APIs belong to detailed design.
+## Purpose and responsibility
 
-## Configuration conventions
+Configuration selects and parameterizes scientific capabilities without changing their meaning. Each scientific owner defines the settings its component supports and what they mean. This architecture defines how declarations are expressed, resolved and validated. The [experiment](../experiments/composition.md) coordinates explicit selection, resource acquisition and compatible composition.
 
-Reusable component configurations reside in `config/`; investigation configurations and scripts reside in `experiments/` ([software architecture](software-arch.md#software-ownership)). Configuration governs component interpretation and validation, explicit experiment composition, package independence (REQ-0003) and effective-setting records ([experiment record](../contracts/experiment-record.md)). Task versus experiment configuration semantics belong to the [task contract](../tasks/contract.md).
+![Component owners, common configuration rules and experiment selection converge on compatible composition, which is associated with an experimental record.](../../assets/ehp-configuration-ownership.svg)
 
-Resolution, component validation, composition assessment and effective-setting recording follow the rules below; dependencies constrain execution without fixing a universal order. Repository-relative presets are optional authoring conveniences, never the sole installed-package resource path. Parsing and validation use the selected foundations ([technology adoption](tech.md)); no advanced configuration framework or universal composition object is selected.
+*Configuration ownership and scientific authority. Configuration mediates selection without redefining scientific contracts.*
 
-**Configuration scope:** substrate — generation and environmental interpretation; task — category consequences, additional admissibility, costs, state evolution and objectives within its formulation; experiment — resource selection and compatible composition. Neither resource selection transfers generation semantics to a task nor task selection alters supplied resources. This allocation adds no controls to bounded components.
+Substrates own generation and environmental interpretation. Tasks own problem formulation, category consequences, additional admissibility, costs, state evolution, objectives and phase permissions within the [task contract](../tasks/contract.md). Models, mechanisms, bindings and learning procedures retain their own scientific rules. A task selection does not alter a supplied resource, and a resource selection does not transfer generation semantics to the task.
 
-**Requirement — Reusable TOML configurations (Selected):** Reusable component configurations shall be maintained as TOML files in the repository's root `config/` directory and explicitly selected by experiments. Each component shall define, interpret and validate its supported parameters. Experiments shall coordinate configuration resolution, resource acquisition and composition, supplying resolved settings and compatible resource instances to the selected components. Experiments shall record the effective configuration as a run condition. Independently installed package execution remains governed by REQ-0003; Arena-specific parameters and resource applicability remain owned by [Arena](../tasks/arena.md).
+**Requirement — Reusable TOML configurations (Selected):**
 
-**Stable clauses:** `CFG.a` — root `config/` ownership and TOML persistence. `CFG.b` — explicit experiment selection. `CFG.c` — component definition, interpretation and validation of supported settings. `CFG.d` — experiment configuration resolution, resource acquisition and composition coordination, and explicit component supply. `CFG.e` — effective configuration recording as a run condition; package execution independence remains REQ-0003.
+| Stable clause | Obligation | Realization |
+| --- | --- | --- |
+| `CFG.a` | Maintain reusable component presets as TOML in the repository's root `config/` directory. | [Representation and references](#configuration-representation) |
+| `CFG.b` | Experiments explicitly select presets when using them. | [Investigation configuration](#configuration-information-model) |
+| `CFG.c` | Each component defines, interprets and validates its supported settings. | [Validation](#validation-and-compatibility) and [owner contract](#component-configuration-contract) |
+| `CFG.d` | Experiments coordinate resolution, resource acquisition and composition and explicitly supply resolved settings and compatible resources to components. | [Resolution](#configuration-resolution) and [compatibility](#validation-and-compatibility) |
+| `CFG.e` | Experiments record effective configuration as a run condition under [REQ-0005](../experiments/reproducibility.md#scientific-traceability). | [Effective conditions and provenance](#effective-conditions-and-provenance) |
 
-| Parameter family                                                           | Scientific owner                                           |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Grid type, dimensions and boundary properties                              | [Spatial substrate](../substrates/flatworld.md)            |
-| Observation vocabulary preparation and assignment regime                   | [ObsField](../substrates/obsfield.md)                      |
-| Generation policy, movement coefficients and initial-position distribution | [Arena](../tasks/arena.md)                                 |
-| Episode count, movement length and continuity                              | [Arena](../tasks/arena.md)                                 |
-| Architecture and model parameters                                          | Scientific model ([model contract](../models/contract.md)) |
-| Learning algorithm and parameters                                          | [Learning procedure](../learning/procedure.md)             |
-| Component selection and composition                                        | [Experiment](../experiments/composition.md)                |
-| Randomness coordination                                                    | Experiment and applicable components                       |
+[REQ-0003](software-arch.md#req-0003-dependency-direction-and-package-independence) preserves package independence; the repository layout does not become an installed-package dependency.
 
-**Illustrative organization — not a selected schema.** Presets could reside under `config/substrates/flatworld/`, `config/substrates/obsfield/`, `config/tasks/arena/`, `config/models/rcmm/` and `config/learning/`. For example, `config/substrates/flatworld/grid4-10x10.toml` could contain:
+## Configuration information model
+
+| Information object | Content and authority |
+| --- | --- |
+| Component configuration contract | The component owner defines settings, their representations and scientific interpretation, admissible combinations and fixed guarantees. Owner-defined Python declarations and validators can realize the contract. |
+| Configuration preset | A TOML declaration supplying reusable parameter values under the selected owner contract. A preset need not be complete and does not establish compatibility. |
+| Investigation configuration | The experiment declares selected component instances and profiles, configuration and resource references, and per-instance overrides. |
+| Resolved component configuration | The validated settings for a particular instance, with effective values, units and value origins; composition and resource contexts are associated where applicable. |
+| Identified run condition | The [experimental record](../contracts/experiment-record.md#identified-run-conditions) associates effective settings with governing formulations, execution context, permitted phases and randomness. |
+
+These distinctions do not require five classes, separate files or a universal container.
+
+### Parameter classification
+
+Presence and configurability are separate from value origin. A parameter can be conditional and defaulted. A required parameter must have a value when applicable; if no authorized default exists, a preset or override must supply it. An optional parameter may be absent with owner-defined meaning. A conditional parameter has an owner-defined activation condition that determines when it is permitted or required. A default is an owner-defined value used in the absence of a higher-precedence declaration; it does not follow from a profile having just one supported choice.
+
+Fixed properties are determined by the formulation; derived properties follow from validated settings. Neither is an ordinary override target. Unsupported settings are outside the selected contract. In [FlatWorld](../substrates/flatworld.md), grid4 width and height are positive integers, boundaries are non-periodic, and the position count is derived as $WH$. A $10 \times 10$ grid has 100 positions; neither the count nor the boundary guarantee is a parameter that the experiment can change independently.
+
+## Configuration representation
+
+[Technology adoption](tech.md) selects TOML, [`tomllib`](https://docs.python.org/3/library/tomllib.html) parsing and explicit Python composition. Parsing yields ordinary Python values; it does not establish structural or scientific validity. `tomllib` does not write TOML, and recording effective settings does not require writing them back to TOML. JSON and JSON Schema are available for portable structured declarations where applicable; Pydantic is supported for typed validation. Hydra and OmegaConf remain deferred.
+
+Experiments and investigation declarations reside in [`experiments/`](software-arch.md#software-ownership); reusable TOML presets reside in root `config/`. A configuration reference identifies the intended owner/profile and explicitly supplied source of preset or resolved values. It is not a scientific resource identity, a proof of compatibility or permission to access information. For example, an experiment can select a file and supply its settings from outside the checkout, or explicitly select an installed package's distributed preset where the package provides one (Python [`importlib.resources`](https://docs.python.org/3/library/importlib.resources.html) is one option). Neither depends on the working directory or a search for the project root. Exact field names, reference syntax, relative path anchoring and the TOML/parser compatibility profile remain open; no universal manifest is required.
+
+### Illustrative presets
+
+The examples show selections, not an approved schema, defaults or investigation conditions. A FlatWorld grid4 preset could declare:
 
 ```toml
 topology = "grid4"
 width = 10
 height = 10
-periodic = false
 ```
 
-and `config/tasks/arena/random-walk.toml`:
+An [Arena](../tasks/arena.md) preset could declare:
 
 ```toml
 [episodes]
 count = 1000
 length = 500
 continuity = false
-initial_position = "uniform_eligible"
 
 [policy]
 type = "random_walk"
 ```
 
-A candidate `persistent-walk.toml` could instead declare `type = "persistent_random_walk"` and `persistence_weight = 4.0` under `[policy]`. Neither this coefficient nor its unspecified mathematical interpretation claims reproduction of TEM's movement distribution. Alternative presets are not mandatory initial implementations ([Arena](../tasks/arena.md)). An illustrative `experiments/associative-memory/experiment.toml` selects a spatial preset, an observation preset, a task, a model and a learning procedure under `[experiment]`, `[substrates]`, `[task]`, `[model]` and `[learning]` tables. Values, parameter names, directory nesting and reference syntax remain illustrative; only TOML, root `config/` ownership and explicit experiment selection are selected here. The execution record retains effective settings, not merely a mutable preset filename.
-
-## Configuration information model
-
-Configuration declarations, resolution results and experimental conditions have distinct meanings and responsibilities.
-
-| Logical concept                  | Meaning and responsibility                                                                                                                                                                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Component configuration contract | The component's authoritative owner defines parameter names, scientific meanings, admissible domains, presence conditions, defaults where defined, cross-field validity, supported combinations and fixed guarantees.                                              |
-| Configuration preset             | Supplies reusable parameter selections interpreted under the applicable component configuration contract. A preset does not establish component compatibility or effective execution conditions.                                                                   |
-| Investigation configuration      | Declares selected component instances, resource and configuration references, and per-instance overrides. The experiment selects compatible tasks, models, bindings, procedures and resources, including owner-supported composition alternatives.                 |
-| Resolved component configuration | Identifies component instances and variants, selected connections and mappings, effective parameter values and units, origins of defaults, selections and overrides, referenced resource and configuration identities, and scoped validity results, as applicable. |
-| Identified run condition         | Associates effective configurations with scientific formulations, execution context, permitted phases and applicable randomness ([experimental record](../contracts/experiment-record.md)).                                                                        |
-
-These are logical distinctions, not mandatory software classes, separate files or a universal configuration container. Illustrative presets and paths do not establish selected investigation conditions or implementation existence. A configuration reference identifies the intended component or variant and the supplied preset or resolved value source; it is not a resource identity or permission token.
+Here `length` denotes the movement budget and `random_walk` explicitly selects the initial uniform action policy; the experiment supplies an applicable random source for generation. The initial profile fixes uniform eligible-start sampling where a start is sampled; continuation, when selected and applicable, uses the preceding actual endpoint. A persistence coefficient or persistent walk is unsupported in that profile.
 
 ## Configuration resolution
 
-Resolution uses component-defined defaults, then the explicitly selected preset, then explicit per-instance investigation overrides, in that precedence order. A value provided by two peers at the same precedence is a conflict unless identical under the component's declared interpretation; selection order is not a hidden tie-breaker. Overrides replace declared parameter values; structural merging of arbitrary scientific objects is not implied. Reference expansion resolves selected inputs before dependent validation. Missing references, cycles, unknown parameters, unsupported variants and invalid overrides prevent dependent execution. No undeclared inherited preset chain, implicit repository lookup or automatic fallback may choose a scientific condition. The experiment may supply already resolved settings to an installed package without any repository preset path.
+For instance $i$ and selected profile $v$, let $D_v$ be owner defaults, $P_i$ the explicitly selected preset values and $O_i$ the explicit investigation overrides. The effective configurable settings are
 
-The experiment checks inter-component conditions after each affected component validates its own values. For example, observation vocabulary, topology directions, model action correspondence, recurrent dimensions, learning update scope and task phase permissions must compose; a preset cannot broaden information access. Dependency order may vary, but execution of a dependent operation requires its input references and compatibility conditions to be resolved.
+$$
+C_{i,v} = D_v \oplus_v P_i \oplus_v O_i,
+\qquad
+C_{i,v}(k)=
+\begin{cases}
+O_i(k), & k \in \operatorname{dom}(O_i),\\
+P_i(k), & k \in \operatorname{dom}(P_i),\\
+D_v(k), & k \in \operatorname{dom}(D_v),\\
+\bot, & \text{otherwise}.
+\end{cases}
+$$
 
-The resulting effective settings are fixed for the declared execution condition and recorded as a run condition. An authorized change creates a new recorded condition, invalidates affected compatibility judgments and follows the task and model lifecycle; mutating a TOML file cannot retroactively change the meaning of completed results. The simplest native realization is TOML parsing plus explicit Python composition and component checks, not a configuration framework. Exact reference syntax, field types, TOML writing and concrete validation APIs remain detailed-design work.
+The owner-aware operator $\oplus_v$ replaces values at declared parameter boundaries, with the rightmost present value taking precedence. Absence ($\bot$) is not `false`, zero, an empty string or a default. For example, `continuity = false` is a supplied setting. Owner-defined presence rules govern missing values.
 
-Independent assessment cases: demonstrate preset-plus-override precedence; reject a same-rank conflict, cycle or unknown field; resolve a component outside a checkout with explicit settings; reject an override that changes a task scientific regime without distinguished scope; show effective-setting provenance sufficient to recover which value governed the operation.
+Before precedence is applied, conflicting same-rank declarations block resolution. Equivalent declarations may coexist under the owner's representation and interpretation; retain their origins. Python equality alone does not establish equivalence: Boolean `True` is not a positive-integer dimension even though `True == 1`. Discovery or initialization order is not a tie-breaker.
+
+An atomic vector such as `[128, 256, 512]` is replaced by `[64, 128]`, not merged into `[64, 128, 512]`. Independently declared learning-rate and weight-decay settings can be replaced independently even if written in the same TOML table. Do not infer recursive merge semantics from nesting.
+
+### Reference dependencies and resolution procedure
+
+Resolve explicitly selected dependencies before using their values: if A requires B and B requires C, their dependent resolution proceeds C, B, A; if C requires A, the affected resolution fails. This concerns configuration references, not software dependencies, the specification graph or scientific recurrent connections. There is no implicit inheritance chain, repository search or automatic fallback.
+
+```text
+For the selected instance and owner profile:
+    Resolve explicitly selected references; reject missing references and cycles.
+    Collect declared defaults, selected preset values and instance overrides.
+    Check declaration keys, supported selectors and owner-defined representations.
+    Reject non-equivalent same-rank declarations.
+    Apply precedence at declared parameter boundaries and retain value origins.
+    Check effective presence, activation and admissibility.
+    Establish relevant fixed and derived properties from the owner contract.
+    Validate the effective configuration against component scientific constraints.
+    Supply validated settings and provenance for experiment compatibility checks.
+```
+
+Requiredness and effective cross-field conditions are checked on the resolved settings, not against each partial preset in isolation. Reject an effective inactive parameter rather than silently dropping it. **Open policy:** intrinsic validation of all supplied values, including those shadowed by a higher layer, is proposed, not selected. Exact profile-switch and explicit unset semantics are also open. A valid final width of 10 does not settle whether a shadowed width of −5 must be rejected under the future policy.
+
+![Defaults, selected preset and overrides feed resolution, followed by local validation and composition assessment; invalid conditions block dependent execution and qualified effective settings are recorded.](../../assets/ehp-configuration-resolution.svg)
+
+*Configuration resolution and qualification. The arrows illustrate dependencies, not a mandatory global pipeline.*
+
+## Validation and compatibility
+
+| Responsibility | Establishes | Example failure |
+| --- | --- | --- |
+| TOML parser | Syntactic validity | Duplicate key or malformed table |
+| Component configuration contract | Structural validity | Unknown key, unsupported selector or wrong representation |
+| Scientific component owner | Local validity of resolved settings | Nonpositive dimension or missing conditional geometry |
+| Experiment with scientific owners | Joint applicability and permitted composition | Mismatched topology and field identities, unauthorized phase access or incompatible restored state |
+| Experiment under the experimental-record contract | Recoverability of effective conditions | Only a mutable preset path is available |
+
+These checks need not run as one sequence. For example, a resource may need to be acquired before a correspondence check is possible. Each dependent operation requires its applicable checks to succeed. FlatWorld can construct a valid singleton topology without establishing that it satisfies Arena's movement conditions.
+
+An illustrative grid6 declaration with only `width = 10` and `height = 10` is invalid: those grid4 parameters are inactive and the axial domain membership is missing. Do not invent geometry or ignore inactive fields.
+
+Native Python checks may suffice. A component using Pydantic could express a profile selector using a literal, dimensions using positive-integer constraints, and alternative family schemas using a discriminator. Depending on the chosen version, [strict validation](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [configuration options](https://docs.pydantic.dev/latest/api/config/) can reject extra fields or unapproved coercions and validate declared defaults. Validate the final effective mapping; copying a validated object with updates does not by itself validate those updates. Shallow freezing does not protect nested mutable settings. Generated schema describes structure, not scientific applicability. These examples select no validation API, library version, base class or immutability mechanism.
+
+A failure identifies the affected instance and profile, responsible owner, violated setting or condition, and its source where applicable. For example: FlatWorld instance `spatial-main`, grid4, override `width = 0`, expected positive integer; construction blocked. Missing, invalid or incompatible inputs block dependent execution without a fallback. Invalid execution or missing evidence must not be reported as a negative scientific outcome; see [execution and scientific outcomes](../contracts/experiment-record.md#execution-and-scientific-outcomes).
 
 ## Configurable composition
 
-An owning model or binding may expose supported parameter values, variants, constituent selections and compositions, source-to-receiver correspondences, parameter sharing and initialization, authorized learning modes and compatible initial or restored state. Component owners validate their settings; the composition owner defines admissible connections and scientific conditions ([mechanism contract](../mechanisms/contract.md)); the experiment checks their joint applicability. Resolution does not grant access, alter task correctness or solution meaning, change mandatory acquisition or evaluation lifecycle, authorize incompatible restoration, or change reference-defining computation under an unchanged fidelity claim.
+[Governance](governance.md#decision-register-and-residual-obligations) endorses configurable adaptation and composition as an architectural direction, not blanket authorization for particular model, mechanism or binding alternatives. Component owners validate their settings; the model or binding owner defines permitted composition under the [mechanism contract](../mechanisms/contract.md), and the experiment selects and checks jointly applicable alternatives.
 
-| Supported configuration | Scope                                                                                                                                          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Parameterization        | Set admissible values without changing the existing formulation, such as a supported projection width.                                         |
-| Selection               | Choose among alternatives already supported at a declared boundary.                                                                            |
-| Composition             | Connect compatible capabilities within the owner's specified information flow and effects, for example encoding, concatenation and projection. |
+| Operation | Scope |
+| --- | --- |
+| Parameterize | Set an admissible value without changing the existing formulation, such as a supported projection width. |
+| Select | Choose a supported profile, constituent or adapter at a declared boundary. |
+| Compose | Connect compatible capabilities within the owner's specified information flow and effects, for example encoding, concatenation and projection where authorized. |
 
-**Scientific formulation boundary:** Defining new behavior, responsibilities, information dependencies or meanings is scientific development, not a fourth configuration operation. A formulation may become selectable only after its owner specifies and supports it. Configuration architecture governs how the three supported operations are expressed and resolved; scientific owners determine admissibility. For example, an RCMM gate that consumes working state introduces a dependency absent from a retrieval-only projection; selecting it requires explicit authority for that input and its timing, not just matching output dimensions ([RCMM architecture](../models/rcmm/architecture.md)).
+Compatibility includes not just shape but interpretation, resource correspondence, phase and information access, execution and state lifecycle, parameter sharing, initialization and restoration, learning effects, and reference fidelity as applicable. An authorized adapter may reconcile distinct contracts; matching dimensions alone do not authorize a connection. Composition cannot alter task correctness, grant evaluation-only inputs, bypass acquisition or evaluation requirements, or change reference-defining computation under an unchanged fidelity claim.
 
-For example, an RCMM investigation could compare concatenation followed by projection with a nonlinear projection into the same interpreted working-input domain, retaining the selected MC-12 recurrence and controller observation mapping. The comparison would require independently established compatibility, including identical permissions and compatible state and learning conditions; equal output width is not enough. This is not a selected MCFG-05 setting. Concrete keys, reference syntax and construction APIs remain detailed-design work.
+For example, adding working state to an [RCMM](../models/rcmm/architecture.md) retrieval-only projection changes its information dependencies even if the output width stays the same. The owner would have to define and authorize the new input, timing, state and learning effects. This is not a selected alternative and does not resolve [MCFG-05](../models/rcmm/configuration.md) or bypass controller qualification. A new scientific formulation must be defined and supported by its owner before configuration can select it.
+
+## Effective conditions and provenance
+
+Under [REQ-0005](../experiments/reproducibility.md#scientific-traceability), the experiment supplies the [experimental record](../contracts/experiment-record.md) with the effective conditions that actually govern an operation, not just its authoring declarations. Retain or reference, as applicable:
+
+- Component instance identities and governing formulations, variants or profiles.
+- Effective values and units, the origins of defaults, preset selections and overrides, and relevant fixed and derived properties. Retain source declarations and shadowed values where needed to reconstruct resolution.
+- Selected connections and mappings, parameter sharing, and initial or restored state and its interpreting parameter context.
+- Configuration source and relevant [scientific resource identities](../contracts/core/identity.md), scoped validity assessments and applicable randomness.
+- Execution context, including permitted phases and relevant software and source revisions.
+
+The record and identity owners govern persistent representation, condition identity and relationships to execution attempts, assessments and outputs. A mutable preset path is neither a condition identity nor sufficient provenance. Exact encoding and source-reference mechanisms remain open.
+
+Effective settings remain fixed for the declared condition. An authorized change creates a distinct recorded condition, requires reassessment of affected compatibility and follows the task and model lifecycle; it cannot change the interpretation of earlier results retrospectively. A seed alone does not promise exact reproduction: generator state, execution ordering, software versions and continuation context can matter to the reconstruction claim.
 
 ## Component configuration contract
 
-**Requirement — Component configuration completeness:** Every selected configurable component shall define its complete supported logical configuration at its existing authoritative owner. This obligation complements the composition mechanism above; ownership of validation and recording of effective settings does not demonstrate that the supported settings themselves are defined. The basis is component ownership, the logical information and contract obligations, and reproducibility. No new configuration framework or duplicate scientific authority is introduced.
+**Requirement — Component configuration completeness:** Every selected configurable component shall define its complete supported logical configuration at its authoritative owner.
 
-For each supported parameter or fixed scientific setting, the owner shall identify:
+| Contract element | Required definition |
+| --- | --- |
+| Inventory and meaning | Common and policy-dependent settings; governing formulation or profile and scientific interpretation. |
+| Domain and units | Admissible values, boundaries, units and dimension, coordinate or index conventions. Distinguish the domain from values chosen for one investigation. |
+| Presence and default | Requiredness, optional omission meaning, activation conditions and authorized defaults. No documented default means no implicit choice. Distinguish fixed, derived and unsupported settings from selectable inputs. |
+| Constraints and compatibility | Cross-field constraints, resource requirements, supported combinations and invariant scientific guarantees. |
+| Failure semantics | Identify the owner and violated condition when a missing, unknown, inactive or inadmissible setting or unsupported combination blocks a dependent operation. |
 
-| Contract element              | Required logical definition                                                                                                                                                                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inventory and meaning         | Parameter or setting, scientific meaning, supported component or profile and reference to an existing scientific definition where applicable; enumerate policy-dependent parameters as well as common ones.                                                             |
-| Domain and units              | Admissible values, boundaries, units where applicable and relevant dimension, coordinate or index conventions. Distinguish a general admissible domain from a bounded investigation's chosen values.                                                                    |
-| Presence and default          | Required, optional, conditional or fixed status; exact activation condition for conditional settings; default value only where one is supported. Optional omission shall have a defined meaning. Absence of a documented default does not authorize an implicit choice. |
-| Constraints and compatibility | Cross-parameter relationships, resource requirements, cross-component compatibility and supported combinations; fixed reference or benchmark conditions shall not become configurable merely by appearing in the inventory.                                             |
-| Failure semantics             | Missing required values, unknown or inactive parameters, inadmissible values and unsupported combinations prevent dependent execution; identify the responsible owner and the violated condition.                                                                       |
+For supported compositions, also identify the selectable profiles, endpoints and exchanged information, permitted parameter, state and learning relationships, and what remains fixed. Distinguish fixed, derived, selected and unsupported connections. Record resolved alternatives and their provenance even when supplied without a separate file.
 
-Explicit selection is permitted and does not require inventing defaults or recommended experimental hyperparameters. Existing scientific quantities shall be referenced, not redefined in a second parameter catalogue. Any unresolved domain, default, support boundary or scientific rule remains an owner-scoped gap; a missing scientific decision requires resolution at its scientific owner, not silent selection during detailed design. Concrete TOML keys and nesting, language types, validation models and validation implementation remain detailed-design work.
+Reference existing scientific definitions rather than duplicating their parameter catalogue. An unresolved mandatory domain, default policy, support boundary or scientific constraint remains an owner-level gap, not permission to choose a default or invent an alternative.
 
-For supported composition settings, the owner also identifies the selectable capability or profile, connection endpoints and interpreted exchanged information, permitted combinations with their parameter, state and learning relationships, and the behavior that remains fixed. Derived, fixed, selected and unsupported connections are distinguished. Resolved alternatives and their provenance are recorded even when the owner supplies the composition without a separate configuration file.
+## Verification
 
-**Current completeness disposition.** Component contracts have not been systematically demonstrated complete. The following owner coverage is required before closing this criterion; it is a completion and assessment inventory, not a set of new parameter values or an assertion that every listed owner is wholly undefined.
-
-| Required coverage                                     | Authoritative owners                                                                                                                                                   | Outstanding completion and assessment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DagFlow, Dungeon, ObsField, FlatWorld                 | [DagFlow](../substrates/dagflow.md), [Dungeon](../substrates/dungeon.md), [ObsField](../substrates/obsfield.md), [FlatWorld](../substrates/flatworld.md)               | Initial contracts are defined with scoped documentation-level assessments in [engineering verification](verification.md#d2-assessment-and-readiness). Other component owners retain their completion and assessment obligations.                                                                                                                                                                                                                                                                                                                        |
-| Arena, RouteBind, Prospect, MazeHard                  | [Arena](../tasks/arena.md), [RouteBind](../tasks/routebind.md), [Prospect](../tasks/prospect.md), [MazeHard](../tasks/mazehard.md)                                     | Arena's initial contract and Prospect's bounded regime are defined; RouteBind's accepted RB-01–RB-08 decisions are integrated and independent closure assessment remains pending. MazeHard's two-input fixed-benchmark contract is defined and author-accepted, with dataset authorization remaining a separate unresolved gate. Complete and assess remaining task-level profiles, conditional controls and resource compatibility; distinguish configurable values from fixed benchmark or reference conditions and bounded investigation selections. |
-| Selected scientific models and reusable mechanisms    | [model contract](../models/contract.md), [mechanism contract](../mechanisms/contract.md)                                                                               | Assess each selected formulation and MC-01–MC-12 (with MC-13 optional) for configurable dimensions, numerical and scientific controls, fixed settings and compatibility; a defining equation alone does not establish presence or default semantics. Unselected extensions are not initial obligations.                                                                                                                                                                                                                                                 |
-| Bindings, learning procedures and experiment controls | [binding foundations](../execution/task-model/foundations.md), [learning procedure](../learning/procedure.md), [experiment composition](../experiments/composition.md) | Learning profiles and scoped review exist; remaining reference and model dependencies and binding and experiment configuration still require resolution. Assess configurable mappings and investigation selections at their owners; reference model-specific update rules rather than duplicating them.                                                                                                                                                                                                                                                 |
-
-Arena configuration (episode count, movement budget, continuity, initial-position policy and generation-policy-specific settings) belongs to [Arena](../tasks/arena.md); preceding-endpoint starts versus first or independent eligible starts belong to its episode-boundary definition. The illustrative TOML examples select neither requiredness, defaults, supported alternatives nor concrete schema.
-
-Closure requires an owner-linked inventory covering every selected configurable component and profile, with every field above resolved or explicitly fixed or not applicable, plus the discriminating review in [engineering verification](verification.md#d2-assessment-obligations-and-scoped-owner-findings). An open mandatory field prevents closure; recording its existence does not complete the contract. The selected resolution architecture remains unchanged.
+Use the [local configuration cases](verification.md#configuration-architecture-assessment) to qualify CFG.a–e and package independence. [L2-10](verification.md#component-configuration-completeness-l2-10) separately assesses each selected owner and profile against the complete contract. An open mandatory field prevents that owner's closure; local resolver evidence cannot substitute for owner completeness. Neither documented cases nor scoped logical findings establish executable conformance.

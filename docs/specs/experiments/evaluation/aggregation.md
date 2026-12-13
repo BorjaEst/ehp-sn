@@ -7,6 +7,8 @@ Aggregate reporting distinguishes scheduled execution, scientific admissibility,
 
 ## Evaluation populations
 
+**Local requirement — Aggregate evaluation populations (Selected):** Aggregate reporting shall distinguish scheduled execution, scientific admissibility of assessment, answer evaluability, solution validity and optimality.
+
 For the declared query population, let $N$ be scheduled queries, $\mathcal A$ the scientifically admissible assessments, $\mathcal E\subseteq\mathcal A$ those with evaluable complete answers, $\mathcal V\subseteq\mathcal E$ those with valid solutions and $\mathcal O\subseteq\mathcal V$ those with optimal solutions, with counts $N_a,N_e,N_v,N_o$. Then
 
 $$
@@ -26,6 +28,8 @@ Admissibility concerns whether inputs, information access, protocol and evaluati
 | Conditional mean route quality | $\overline J_{\mathcal E}=\sum_{i\in\mathcal E}J_i/N_e$ | Quality on evaluable answers, including interpretable invalid answers with $J_i=0$ |
 
 Conditional quality is accompanied by coverage and solution rates. Scheduled totals and operational rates such as $N_e/N$, $N_v/N$ and $N_o/N$ are retained where used; they describe operational yield rather than silently counting inadmissible cases as scientific model failures. Task-specific nonrouting metrics retain their declared domains, and route-quality notation is not imposed on prediction tasks.
+
+**Stable clauses:** `Aggregate evaluation populations.a` — distinct declared assessment populations; `.b` — reported denominators, exclusions and undefined zero denominators; `.c` — conditional quality reported with coverage and solution rates.
 
 ## Population membership and exclusions
 

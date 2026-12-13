@@ -12,6 +12,10 @@ plugins:
       files:
         - src: specs/**/*.md
           dest: specs/
+        - src: assets/ehp-*.svg
+          dest: assets/
+        - src: assets/generate_ehp_figures.py
+          dest: assets/generate_ehp_figures.py
 
 markdown_extensions:
   - pymdownx.arithmatex:

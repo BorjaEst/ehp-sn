@@ -123,6 +123,44 @@ Compositional cases assess the logical design separately from implementation fid
 | Binding reuse and isolation             | Compatible sequence and mapping capabilities traced through distinct model lifecycles; native mask interpretation and task judgment preserved                       | Reject imposing one model's reset on another, exposing a hidden graph or repairing an invalid mask                                                                                                  |
 | Effective composition                   | Recover selected connections, effective settings, parameter and exposure conditions and relevant costs                                                              | Reject undeclared defaults, unrecorded composition changes and joint effects assigned to one mechanism without compatible controls                                                                  |
 
+### Configuration architecture assessment
+
+These [configuration architecture](config.md) cases are local inspection and implementation-verification intentions, not executed tests or new scientific requirements. Pending decisions cannot be passed or failed as adopted policy.
+
+| ID | Case | Expected outcome | Trace |
+| --- | --- | --- | --- |
+| CFG-V01 | default 64, preset 128, override 256 | 256, origin override; removal exposes correct previous source. | CFG.b, CFG.d |
+| CFG-V02 | two same-rank distinct values; two typed-identical declarations | Conflict blocks resolution; identical declarations accepted with origins. | CFG.d |
+| CFG-V03 | duplicate TOML key; malformed table | Parse failure. | CFG.a |
+| CFG-V04 | required field missing; optional absent; explicit false or zero | Required missing fails; optional interpreted by owner; actual values distinct from absence. | CFG.c |
+| CFG-V05 | unknown key even if shadowed; bad intrinsic value in shadowed layer | Unknown fails; strict-shadowed policy requires approval and then failure. | CFG.c, CFG.d |
+| CFG-V06 | replace atomic vector; independently override declared nested field | Entire vector replaced; independent field preserved. | CFG.d |
+| CFG-V07 | missing reference; A→B→A; valid chain | Affected resolution blocked for first two; valid dependency order. | CFG.b, CFG.d |
+| CFG-V08 | Installed package outside checkout, explicit settings; explicit packaged resource if supported | Works without assuming a particular working directory or a repository checkout. | CFG.d, REQ-0003.c |
+| CFG-V09 | grid4 dimensions 1/10; 0, fractional, Boolean or numeric string | Positive integers valid; others rejected. Singleton producer validity separate from Arena applicability. | CFG.c |
+| CFG-V10 | Grid6 profile with explicit grid4 width and no axial domain | Reject inactive fields and missing geometry without silently dropping or supplying them. Profile-switch semantics beyond the effective declaration are pending. | CFG.c |
+| CFG-V11 | Attempt to change FlatWorld boundaries or the Arena start policy; supply an Arena persistence coefficient or try to override a derived count | Reject the unsupported change; preserve fixed guarantees and derivation. A separate input for asserting a fixed or derived property is not selected. | CFG.c |
+| CFG-V12 | same-shaped but mismatched domain/vocabulary or unavailable input at phase | Compatibility fails; no implicit adaptation. | CFG.d |
+| CFG-V13 | invalid restored state or changed reference computation under unchanged fidelity claim | Composition rejected. | CFG.d |
+| CFG-V14 | two instances select same preset, distinct overrides | Isolation of per-instance values and origins; no shared mutation. | CFG.d, CFG.e |
+| CFG-V15 | mutate original preset after run condition recorded | Historical effective settings reconstructed unchanged. | CFG.e, REQ-0005.b |
+| CFG-V16 | authorized condition change affecting compatibility | Distinct recorded condition and affected checks repeated. | CFG.d, CFG.e |
+| CFG-V17 | effective record missing required evidence; invalid resource; failed execution | Distinguish reporting block, applicability failure and execution failure from scientific prediction. | CFG.d, CFG.e |
+| CFG-V18 | selected component/profile inventory against whole owner definition | All required domains/presence/default/constraints/fixed/derived/unsupported semantics covered; unresolved mandatory field stays open. | CFG.c, L2-10 |
+
+### Component configuration completeness (L2-10)
+
+Assess every selected component and profile at its authoritative owner against the [component configuration contract](config.md#component-configuration-contract): substrates, tasks, selected models, MC-01–MC-12 (MC-13 only if separately selected), bindings, learning procedures and experiment controls. Include supported constituent, adapter and connection inventories. Check that meanings, domains, units, presence, defaults or omission, fixed and derived properties, compatibility and rejection conditions are defined or explicitly not applicable. A missing mandatory field remains open.
+
+The following preserves the scope of recorded document inspections in baseline §11.5.3 (specification v2.1), not a new assessment. Concrete schemas, executable conformance, sampling evidence, reference fidelity and whole-scope readiness are not established by these findings.
+
+| Owner population | Scoped findings and outstanding evidence |
+| --- | --- |
+| [DagFlow](../substrates/dagflow.md), [Dungeon](../substrates/dungeon.md), [ObsField](../substrates/obsfield.md), [FlatWorld](../substrates/flatworld.md) | Initial logical contracts were assessed: DagFlow's two regimes, Dungeon's bounded initial profile, ObsField's vocabulary and assignment regimes, and both FlatWorld families. Producer validity remains distinct from task applicability. |
+| [Arena](../tasks/arena.md), [Prospect](../tasks/prospect.md), [MazeHard](../tasks/mazehard.md), [RouteBind](../tasks/routebind.md) | Initial Arena, bounded Prospect and MazeHard fixed-benchmark contracts have scoped logical findings. MazeHard's accepted two-input contract does not authorize dataset use. RouteBind RB-01–RB-08 are integrated; independent closure assessment remains pending. Remaining selected task profiles and resource combinations need owner assessment. |
+| [Models](../models/contract.md) and [mechanisms](../mechanisms/contract.md) | Scoped findings retain their boundaries: MC-01/02 bounded contracts, MC-04's selected domains and consolidation profiles, MC-07–09's initial scope, the accepted MC-10 reusable core and the prior MC-05/06/11/12 mechanism findings. These findings do not establish completeness of the mechanism population or composed models. Model configuration decisions, revised HRM-RL/RCMM correspondences and controller qualification remain open at their owners. |
+| [Bindings](../execution/task-model/foundations.md), [learning procedures](../learning/procedure.md), [experiment controls](../experiments/composition.md) | Earlier learning review retains only unaffected profiles; superseded LP-04 and reopened LP-05 do not qualify the revised controller. Outstanding model/reference dependencies, binding mappings and investigation controls require owner resolution and assessment. |
+
 ## Scientific identity assessment
 
 Identity cases trace the five identity policies to their owners. They are specified assessment obligations, not executed conversion or conformance tests.

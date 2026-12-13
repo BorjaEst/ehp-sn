@@ -7,6 +7,8 @@ This document defines the conservative initial Prospect exposure regime: what co
 
 ## Exposure scope
 
+**Local requirement — Prospect exposure scope (Selected):** A compositional novelty claim shall account for all relevant permitted prior learning, environmental acquisition and earlier-query exposure under the declared continuity regime.
+
 A compositional novelty claim accounts for all relevant permitted prior learning $\mathcal X_{\mathrm{prior}}$, environmental acquisition $\mathcal X_{\mathrm{acq}}$ and earlier-query exposure $\mathcal X_{\mathrm{query}}$ under the declared continuity regime. Let $\mathcal X=\mathcal X_{\mathrm{prior}}\cup\mathcal X_{\mathrm{acq}}\cup\mathcal X_{\mathrm{query}}$. Earlier prospective solutions or feedback are included, or prevented from influencing later queries by independent-query restoration.
 
 ## Scientific route characterization

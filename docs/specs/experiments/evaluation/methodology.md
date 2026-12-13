@@ -31,6 +31,12 @@ A comparison declares matched conditions, its baseline and intervention arms, an
 
 **Stable clauses:** `Learning-strategy comparison.a` — declared comparison controls; `.b` — reported noncomparability and claimed retention assessment.
 
+## Prospect attribution and controls
+
+**Local requirement — Prospect attribution and controls:** Prospect comparison design and controls shall account for the declared relationships between queries, including any influence of earlier queries, their feedback or intervening learning on later evaluation. Claims shall distinguish prospective reasoning under independent-query conditions from effects of cumulative adaptation or consolidation where investigated. An investigation attributing performance to environmental memory shall control unintended alternative information pathways; a consolidation claim shall have evidence distinguishing it from memorization, retrieval or other learning effects.
+
+**Stable clauses:** `Prospect attribution and controls.a` — query influence and independent versus cumulative claims; `.b` — alternative-path controls for memory attribution; `.c` — evidence for consolidation attribution.
+
 ## Development and checkpoint selection
 
 Learning conditions instantiate finite effective bounds, per-profile occurrence and commit counters, first-reached stopping and failure or interruption precedence. Report distinct histories, problems, queries, repeated occurrences, transitions, active segments, optimizer commits and evaluator calls rather than treating them as interchangeable exposure. Prespecify the terminal or best-development checkpoint for subsequent evaluation; selecting the best requires a declared development criterion and deterministic tie treatment, with the earliest qualifying checkpoint in the initial patience policy. Termination itself does not restore parameters, and final test never selects a checkpoint, stage or stopping rule.

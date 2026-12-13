@@ -20,6 +20,23 @@ Inputs are the problem tokens, the reused reasoning core's states and outputs, a
 
 The exact contracts for observation construction, decision timing, first admissible halt, state effects and submission are open. Dependent composition may be defined before empirical qualification, but reliance on it awaits that qualification.
 
+## MCFG-04 decision dispositions
+
+**MCFG-04 — Selected direction; operational decisions open.** The following decision families remain at their recorded maturity. None is selected by this document.
+
+| Decision            | Direction and remaining disposition                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a — Reasoning core  | Reuse MCFG-03 and accepted MC-10; preserve the distinction from original ACT control.                                                                                       |
+| b — Observation     | Define permitted internal representation, feature, projection or pooling map, history, timing and effects independently of the problem encoder; the exact contract is open. |
+| c — Actions         | CONTINUE and HALT; no physical movement actions.                                                                                                                            |
+| d — Architecture    | Reuse the two-output control head where compatible is proposed, not selected from matching output size.                                                                     |
+| e — Reward and cost | A task-quality versus computation-cost objective is proposed; total reward, cost and timing require selection.                                                              |
+| f — Horizon         | An explicit finite segment bound is required; its value and boundary semantics are open.                                                                                    |
+| g — Learning        | Algorithm, credit assignment, estimator and targets, and optimizer contract are open.                                                                                       |
+| h — Update scope    | Controller-only training with a pretrained core, embeddings, buffers and solution head frozen is recommended; the final scope is open.                                      |
+| i — Inference       | Learned adaptive termination is the intended condition; deterministic or stochastic control selection and ties require definition.                                          |
+| j — Evaluation      | Compare scientific quality and computational effort; matched design, uncertainty and empirical qualification criteria require selection.                                    |
+
 ## Reasoning-core reuse
 
 Reuse is of the compatible reasoning computation and categorical head; it does not authorize changes to the reasoning core's parameter initialization, gradient policy or buffer semantics. Reuse of the MazeHard–HRM binding for HRM-RL is not established. Preserving the reasoning core is a verification obligation ([verification](verification.md#reasoning-core-preservation)).

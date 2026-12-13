@@ -3,7 +3,7 @@
 **Specification ID:** `models.rcmm.extended-integration`  
 **Depth:** D2 logical and scientific definition.
 
-This document retains the candidate EC–HPC–PFC–BG functional integration as an extended hypothesis **outside initial acceptance**. It establishes the meaning the candidate would require if pursued; it does not select it, demonstrate it or claim biological correspondence.
+This document retains the candidate EC–HPC–PFC–BG functional integration as an extended hypothesis **outside initial acceptance**. Its maturity is **Provisional**: a concrete interpretation with unresolved assumptions, semantics and supporting evidence. It establishes the meaning the candidate would require if pursued; it does not select it, demonstrate it or claim biological correspondence.
 
 ## EC–HPC–PFC–BG integration
 

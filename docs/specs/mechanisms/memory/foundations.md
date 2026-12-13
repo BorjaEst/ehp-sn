@@ -75,6 +75,12 @@ Clipping placement is scientific, not storage-dependent: the unclipped profile a
 
 ## FPC goal-directed retrieval
 
-Goal-dependent episodic encoding and retrieval through working-memory control supplies a reference retrieval and control formulation: filtered observation, action and reward input forms a reservoir working state; at a trial boundary a value is stored with a key; a query retrieves attention-weighted values by $\operatorname{softmax}(q\cdot k_i)$; embedded retrieved and working memories feed attention and action-value prediction.
+Goal-dependent episodic encoding and retrieval through working-memory control supplies a reference retrieval and control formulation: filtered observation, action and reward input forms a reservoir working state; at a trial boundary a value $v_i=h_{t_i}$ is stored with a key $k_i=f_k(x_{t_i})$; a query $q=f_q(x)$ retrieves
+
+$$
+v_{\mathrm{ret}}=\sum_i\frac{\exp(q\cdot k_i)}{\sum_j\exp(q\cdot k_j)}v_i,
+$$
+
+and embedded retrieved and working memories feed attention and action-value prediction.
 
 The source is Zheng et al. (2025), _Flexible Prefrontal Control over Hippocampal Episodic Memory for Goal-Directed Generalization_. It supplies a reference, not a compatible binding: acquisition/query reset, memory-write permissions, implicit fixed-goal control and route decoding require a declared adaptation. There is no mandatory initial implementation, no complete source-code audit, and no recurrence-parameter selection asserted. "FPC" abbreviates the paper title, not a claim about frontopolar anatomy.

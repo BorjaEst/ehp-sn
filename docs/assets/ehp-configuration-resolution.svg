@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+<title id="title">Configuration resolution and qualification</title><desc id="desc">Defaults, preset and instance overrides resolve by increasing precedence. Local validation and compatibility checks qualify execution; effective settings and origins are recorded. Invalid inputs block dependent execution.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="900" height="540" fill="#fff" rx="10"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172b42" text-anchor="middle">
+<text x="450" y="33" font-size="22" font-weight="bold">Configuration resolution and qualification</text>
+<g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"><rect x="34" y="57" width="254" height="66" rx="7"/><rect x="323" y="57" width="254" height="66" rx="7"/><rect x="612" y="57" width="254" height="66" rx="7"/></g>
+<g font-size="17" font-weight="bold"><text x="161" y="82">1 · Owner defaults</text><text x="450" y="82">2 · Selected preset</text><text x="739" y="82">3 · Instance overrides</text></g>
+<g font-size="14"><text x="161" y="105">Only declared defaults</text><text x="450" y="105">Explicit value source</text><text x="739" y="105">Highest precedence</text></g>
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M161 123 V145 H350 V163"/><path d="M450 123 V163"/><path d="M739 123 V145 H550 V163"/></g>
+<rect x="240" y="166" width="420" height="68" rx="7" fill="#e9f1fb" stroke="#4e79a7" stroke-width="1.6"/>
+<text x="450" y="191" font-size="18" font-weight="bold">Resolve declared settings</text><text x="450" y="214" font-size="14">References · conflicts · value origins</text>
+<path d="M450 234 V263" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="240" y="266" width="420" height="64" rx="7" fill="#e9f1fb" stroke="#4e79a7" stroke-width="1.6"/>
+<text x="450" y="290" font-size="18" font-weight="bold">Owner validation</text><text x="450" y="313" font-size="14">Type · domain · activation · local constraints</text>
+<path d="M450 330 V359" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="240" y="362" width="420" height="64" rx="7" fill="#e9f1fb" stroke="#4e79a7" stroke-width="1.6"/>
+<text x="450" y="386" font-size="18" font-weight="bold">Composition assessment</text><text x="450" y="409" font-size="14">Resource meaning · permissions · lifecycle</text>
+<g fill="none" stroke="#a34b42" stroke-width="1.7" stroke-dasharray="5 4"><path d="M660 200 H710 V394 H660"/><path d="M660 298 H710"/><path d="M710 298 H737" marker-end="url(#a)"/></g>
+<rect x="739" y="265" width="127" height="66" rx="7" fill="#fff2ed" stroke="#a34b42"/><text x="802" y="291" font-size="15" font-weight="bold">Blocked</text><text x="802" y="311" font-size="13">if invalid</text>
+<path d="M450 426 V455" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="240" y="458" width="420" height="60" rx="7" fill="#e5f3ed" stroke="#3d8066" stroke-width="1.6"/>
+<text x="450" y="482" font-size="18" font-weight="bold">Qualified execution condition</text><text x="450" y="504" font-size="14">Record effective values, sources and context</text>
+<text x="35" y="382" text-anchor="start" font-size="13" fill="#475569">Dependency-local view;</text><text x="35" y="401" text-anchor="start" font-size="13" fill="#475569">not a universal pipeline.</text>
+</g></svg>
